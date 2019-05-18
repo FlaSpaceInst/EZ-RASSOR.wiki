@@ -1,6 +1,6 @@
 [Home](Home)  
 Contributing  
-Blender Modeling
+Blender Modeling  
 Scripts  
 Testing  
 
