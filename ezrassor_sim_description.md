@@ -8,12 +8,17 @@ The package inputs for the URDF file are the custom model meshes. All of these m
 None
 
 ## Topics   
-None
+  
+### Subscribes to 
+> joint_states
+  
+### Publishes to 
+> tf
 
 ## Launch File(s)
 > **spawn_model.launch**   
 > 
-> Description: 
+> Description: Generates the full robot description by parsing through the xacro files by passing that input to the spawn_model package. Also launches the robot_state_publisher node so that state positions can be published to tf. 
 >
 > Arguments:   
 > * **id**    (default="")    | The robot ID number   

@@ -16,8 +16,8 @@
   * [[ezrassor_sim_control]] 
   * [[ezrassor_sim_description]] 
   * [[ezrassor_sim_gazebo]]
-* Autonomy Packages  
+* [[Autonomy Packages]]
   * [[ezrassor_autonomous_control]]
-* Extra Packages  
+* [[Extra Packages]] 
   * [[ezrassor_dashboard]]
   * [[ezrc_hardware_control]] 
