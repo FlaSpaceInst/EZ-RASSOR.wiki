@@ -3,6 +3,12 @@ The ezrassor_sim_control package subscribes to several instruction topics and co
 
 The data conversion performed in this package is especially necessary to apply a constant speed modifier to each instruction. Each python node in the ezrassor_sim_control package has a max_speed variable which serves as this modifier.
 
+## Inputs
+None  
+
+## Outputs
+None  
+
 ## Topics   
 ### Subscribes To   
 > front_arm_instructions, back_arm_instructions, front_drum_instructions, back_drum_instructions, wheel instructions   
