@@ -13,7 +13,7 @@
   * [[ezrassor_topic_switch]] 
   * [[ezrassor_controller_server]]
 * [[Simulation Packages]]
-  * [[ezrassor_sim_control] 
+  * [[ezrassor_sim_control]] 
   * [[ezrassor_sim_description]] 
   * [[ezrassor_sim_gazebo]]
 * Autonomy Packages  
