@@ -2,7 +2,7 @@
 The ezrassor_sim_control package defines the actual look of the EZ-RASSOR model inside of the simulation environment. The URDF format in conjunction with Xacro is used to define the properties of the EZ-RASSOR model, especially since ROS already understands these formats. This package also defines the scale and pose of the robot model with its various parts. 
 
 ## Inputs
-The package inputs for the urdf file are the custom model meshes. All of these meshes were built by the original team for the EZ-RASSOR and are contained inside of the meshes folder. For more information on these meshes, please see [[Blender Meshes]].
+The package inputs for the URDF file are the custom model meshes. All of these meshes were built by the original team for the EZ-RASSOR and are contained inside of the meshes folder. For more information on these meshes, please see [[Blender Modeling]].
 
 ## Outputs
 None
