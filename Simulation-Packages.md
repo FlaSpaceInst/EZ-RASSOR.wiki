@@ -9,4 +9,4 @@ For more information on the simulation packages, check out their Wiki pages.
 └── [[ezrassor_sim_gazebo]]
 
 ## Usage   
-Each package has its own set of launch files. There are no launch files that sit in the root simulation folder and this is by design; any launch files that will need to reference multiple packages exist inside of the **extras** package. 
+Each package within this package has its own set of launch files. There are no launch files that sit in the root simulation folder and this is by design; any launch files that will need to reference multiple packages exist inside of the **extras** package. 
