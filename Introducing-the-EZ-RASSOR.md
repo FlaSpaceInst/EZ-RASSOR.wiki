@@ -8,6 +8,6 @@ The naming for the EZ-RASSOR is modeled after NASA's own excavation robot [RASSO
 ## Who is it meant for?
 This software is primarily built for individuals who want to learn more about NASA's excavation efforts. This includes high school students, university students, professional enthusiasts, and visitors to museums across the country. Since our project was built with complete transparency, users will be able to go from zero to a full running simulation in a matter of just a few steps thanks to our simple installation process. 
 
-## Using the EZ-RASSOR software
+## Usage
 
 ## Those who made this possible
