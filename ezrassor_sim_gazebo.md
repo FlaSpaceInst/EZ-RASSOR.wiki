@@ -2,7 +2,7 @@
 The ezrassor_sim_gazebo package launches the Gazebo simulation program with the appropriate world configuration. Also included are the custom object files for the world and the ISS which are stored through git-lfs. This allows for the user to only need to clone the repository and have immediate access to the material files.
 
 ## Inputs
-Utilizes objects from the materials, dem, and gazebo_models folders.
+None
 
 ## Outputs
 None
