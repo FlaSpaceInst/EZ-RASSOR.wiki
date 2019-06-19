@@ -1,7 +1,9 @@
 [Home](Home)  
-[[Contributing]]  
+[[Getting Started]]  
+[[Contributing Guidelines]]  
 [[Scripts]]  
 [[Testing]]   
+
 **Technologies Used**
 * [[ROS]] 
 * [[Gazebo]] 
