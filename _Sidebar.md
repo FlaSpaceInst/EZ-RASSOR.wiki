@@ -1,4 +1,4 @@
-[[Introducing the EZ-RASSOR]]
+[[Home]]
 [[Getting Started]]  
 [[Contributing Guidelines]]  
 [[Scripts]]  
