@@ -1,4 +1,4 @@
-<img src="wiki/images/ez-rassor-logo-gold-v3.png" align=center></img>
+<img src="wiki/images/ez-rassor-logo-gold-v3.png" align=center></img><br/>
 
 **Welcome to the    
 Wiki!**   
