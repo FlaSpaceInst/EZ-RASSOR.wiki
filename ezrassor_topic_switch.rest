@@ -1,40 +1,16 @@
 Summary
 -------
-The ezrassor_topic_switch routes information from 2 input topics into a single output topic. Only 1 input topic is active
+The ezrassor_topic_switch routes information from a dominant input topic to an output topic while blocking a recessive input topic. The dominance of these two topics may be "switched" back and forth with an auxiliary toggle topic. This is primarily useful during operation of the EZ-RASSOR in "dual mode," where both autonomous control and manual control are enabled. When an autonomous routine is requested, manual controls are blocked using topic switches until the autonomous controller relinquishes control back to the user.
 
 Inputs/Outputs
 --------------
-The controller server listens on a port for HTTP JSON requests that contain instructions. The format of one of these JSON requests is as follows:
-::
-  {
-      "autonomous_toggles" : int [0, 1, 2, 4, 8],
-      "target_coordinate" : {
-          "x" : float [any],
-          "y" : float [any]
-      },
-      "wheel_instruction" : string [forward, backward, left, right],
-      "front_arm_instruction" : float [-1.0 to 1.0],
-      "back_arm_instruction" : float [-1.0 to 1.0],
-      "front_drum_instruction" : float [-1.0 to 1.0],
-      "back_drum_instruction" : float [-1.0 to 1.0]
-  }
-
-*The domain of each field is shown in brackets. All of these fields are optional (partial instructions are valid).*
-
-The controller server outputs partial instructions to several topics.
-::
-  autonomous toggles -> /autonomous_toggles
-  target coordinates -> /target_coordinates
-  front arm instructions -> front_arm_instructions_topic configured at launch
-  back arm instructions -> back_arm_instructions_topic configured at launch
-  front drum instructions -> front_drum_instructions_topic configured at launch
-  back drum instructions -> back_drum_instructions_topic configured at launch
+The topic switch monitors two input topics, a primary topic configured during launch, and a secondary topic configured during launch. These topics must publish the same type of data as each other, but that type can be anything supported by ROS. The topic switch can be toggled using the /secondary_override_toggle topic. Data is output to an output topic that is configured during launch.
 
 Launch Files
 ------------
-controller_server.launch
-~~~~~~~~~~~~~~~~~~~~~~~~
-This launch file spins up a single controller server node. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below:
+topic_switch.launch
+~~~~~~~~~~~~~~~~~~~
+This launch file spins up a single topic switch node. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below:
 
 ``port``
   The port that the server listens on. Defaults to "8080".
