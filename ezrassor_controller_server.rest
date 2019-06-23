@@ -60,9 +60,9 @@ Launch the controller server and publish directly to the topics that the simulat
       front_drum_instructions_topic:=front_drum_instructions \
       back_drum_instructions_topic:=back_drum_instructions
 
-Launch a controller server on port 9001 that publishes to non-standard topics, send a POST request to the controller server using ``curl``, and observe the result (requires 4 open terminals):
+Launch a controller server on port 9001 that publishes to non-standard topics, send a POST request to the controller server using ``curl``, and observe the result (requires four open terminals):
 ::
-  # Launch the controller server in terminal 1.
+  # Launch the controller server in terminal one.
   roslaunch ezrassor_controller_server \
       port:=9001 \
       wheel_instructions_topic:=wi \
@@ -71,12 +71,12 @@ Launch a controller server on port 9001 that publishes to non-standard topics, s
       front_drum_instructions_topic:=fdi \
       back_drum_instructions_topic:=bdi
   
-  # Echo the /wi topic in terminal 2.
+  # Echo the /wi topic in terminal two.
   rostopic echo /wi
   
-  # Echo the /fdi topic in terminal 3.
+  # Echo the /fdi topic in terminal three.
   rostopic echo /fdi
   
-  # Send a post request from terminal 4.
+  # Send a post request from terminal four.
   curl localhost:9001 \
       -d '{"wheel_instruction" : "forward", "front_drum_instruction" : -1}'
