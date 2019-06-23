@@ -1,6 +1,6 @@
 ![EZ-RASSOR](images/ez-rassor-wallpaper.jpeg)
 
-*Welcome to the EZ-RASSOR Wiki!*   
+**Welcome to the EZ-RASSOR Wiki!**   
 
 We created these documents to describe the functionality of our software in an easy to consume format. On the sidebar, you will find links that explain topics such as how testing is done, which technologies we are using, and which ROS packages are included in our software.   
    
