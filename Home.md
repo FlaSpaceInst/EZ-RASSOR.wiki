@@ -6,6 +6,6 @@ This wiki describes the functionality of our software in a detailed format. On t
    
 Please take a look at these resources for the fastest way to understand the ins and outs of our system.  
 
-**Note:** This software is still in active development from the University of Central Florida. You are encouraged to communicate with us through [issues](https://github.com/FlaSpaceInst/EZ-RASSOR/issues), but certain features are already planned for work by UCF. Please visit our [[Contributions]] page for more information on this.   
+**Note:** This software is still in active development from the University of Central Florida. You are encouraged to communicate with us through [issues](https://github.com/FlaSpaceInst/EZ-RASSOR/issues), but certain features are already planned for work by UCF. Please visit our [[Contributing Guidelines]] page for more information on this.   
 
 See you on the Moon!
