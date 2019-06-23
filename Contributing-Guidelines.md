@@ -46,6 +46,6 @@ The collaborators are made up of past UCF senior design teams, along with member
 
 BDFL stands for Benevolent Dictator for Life. It is a single member, or small subset of team members that have the final say on major product decisions. They are the only ones that are able to accept a pull request into Master and officially release a new version of the project.
 
-.. _`LICENSE license`: LICENSE.txt
+[Information on License Used](https://github.com/FlaSpaceInst/EZ-RASSOR/blob/master/docs/LICENSE.txt)
 
-.. _`authors`: https://github.com/FlaSpaceInst/NASA-E-RASSOR-Team/blob/master/docs/README.rst#authors
+[List of original authors](https://github.com/FlaSpaceInst/NASA-E-RASSOR-Team/blob/master/docs/README.rst#authors)
