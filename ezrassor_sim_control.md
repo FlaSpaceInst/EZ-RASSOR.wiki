@@ -17,7 +17,7 @@ None
 > arm_front_velocity_controller, arm_back_velocity_controller, drum_front_velocity_controller, drum_back_velocity_controller, left_wheel_front_velocity_controller, left_wheel_back_velocity_controller, right_wheel_front_velocity_controller, right_wheel_back_velocity_controller
 
 ## Launch File(s)
-> **sim_control.launch**   
+> **model_controls.launch**   
 > 
 > Description: Spawns the EZ-RASSOR joint controllers so that they can receive data and starts the python nodes for the arms_driver, wheels_driver, and drums driver. 
 >
