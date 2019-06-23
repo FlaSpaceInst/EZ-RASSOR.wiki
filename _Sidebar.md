@@ -13,7 +13,7 @@
 * [[Communication Packages]]
   * [[ezrassor_joy_translator]]
   * [[ezrassor_topic_switch]] 
-  * [[ezrassor_controller_server]]
+  * [[EZRASSOR Controller Server]]
 * [[Simulation Packages]]
   * [[ezrassor_sim_control]] 
   * [[ezrassor_sim_description]] 
