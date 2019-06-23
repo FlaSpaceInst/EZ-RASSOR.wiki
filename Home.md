@@ -1,7 +1,6 @@
 <img src="wiki/images/ez-rassor-logo.png" align=right></img><br/>
 
-**Welcome to the    
-Wiki!**   
+**Welcome to the Wiki!**   
 
 This wiki describes the functionality of our software in a detailed format. On the sidebar, you will find links that explain topics such as how testing is done, which technologies we are using, and which ROS packages are included in our software.   
    
