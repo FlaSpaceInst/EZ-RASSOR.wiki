@@ -1,4 +1,4 @@
-![EZ-RASSOR](images/ez-rassor-wallpaper.jpeg)
+<img src="wiki/images/ez-rassor-logo-gold-v3.png" align=right></img>
 
 **Welcome to the EZ-RASSOR Wiki!**   
 
