@@ -79,4 +79,4 @@ Launch a controller server on port 9001 that publishes to non-standard topics, s
   
   # Send a post request from terminal 4.
   curl localhost:9001 \
-      -d '{"wheel_instruction" : "forward", "front_drum_instruction" : "-1"}'
+      -d '{"wheel_instruction" : "forward", "front_drum_instruction" : -1}'
