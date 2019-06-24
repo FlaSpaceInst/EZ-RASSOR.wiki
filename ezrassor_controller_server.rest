@@ -42,7 +42,7 @@ controller_server.launch
 This launch file spins up a single controller server node. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below:
 
 ``port``
-  The port that the server listens on. Defaults to "8080".
+  The port that the server listens on. Defaults to ``8080``.
 ``wheel_instructions_topic``
   The topic that wheel instructions are published to.
 ``front_arm_instructions_topic``
