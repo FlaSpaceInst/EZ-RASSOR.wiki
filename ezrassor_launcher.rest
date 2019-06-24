@@ -5,7 +5,7 @@ The ``ezrassor_launcher`` package contains no nodes. Instead, it provides a coll
 Launch Files
 ------------
 configurable_communication.launch
-~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 This launch file initializes the EZ-RASSOR communication system, including all necessary nodes for autonomous control, mobile app control, and/or gamepad control. The ``control_methods`` argument determines which of these subcomponents is initialized. All possible arguments are listed below:
 
 ``control_methods``
@@ -13,15 +13,54 @@ This launch file initializes the EZ-RASSOR communication system, including all n
 ``port``
   The port that the controller server listens on. Defaults to ``default``.
 ``joystick``
-  The joystick number that Joy listens to. Defaults to ``default``.
+  The joystick number for the joystick that Joy listens to. Defaults to ``default``.
 ``digsite_x_coord``
-  In autonomous mode, this argument specifies the x coordinate of the target digsite. Defaults to ``default``.
+  In autonomous mode, the x coordinate of the target digsite. Defaults to ``default``.
 ``digsite_y_coord``
-  In autonomous mode, this argument specifies the x coordinate of the target digsite. Defaults to ``default``.
+  In autonomous mode, the y coordinate of the target digsite. Defaults to ``default``.
 ``enable_real_odometry``
   Enable real odometry over simulated odometry. Defaults to ``default``.
 
-Note that many arguments default to "default". This means that the arguments defer to whatever the defaults happen to be in lower-level launch files, such as ``controller_server.launch``. Many arguments are not needed in different configurations, for example if ``control_methods:=gamepad`` then the ``port`` argument is simply ignored.
+Note that many arguments default to "default". This means that the arguments defer to whatever the default happens to be in lower-level launch files, such as ``controller_server.launch``. Additionally, many arguments are not needed in different configurations, for example if ``control_methods:=gamepad`` then the ``port`` argument is unnecessary.
+
+configurable_simulation.launch
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This launch file initializes the EZ-RASSOR simulation. It loads the world, spawns an arbitrary number of EZ-RASSOR models, and configures the communication system for each model. This is the most important launch file with regards to launching the simulation, and it serves as the foundation for any and all simulation configurations. All possible arguments are listed below:
+
+``control_methods``
+  A space-separated list of control methods. Three control types are supported: ``app``, ``gamepad``, and ``autonomy``. These control methods apply to every model that is spawned.
+``robot_count``
+  The number of models you wish to spawn. Defaults to ``1``.
+``ports``
+  The ports that the controller servers for the models listen on. If you spawn multiple models, you must specify different ports for each model, otherwise parts of the communication system will crash. If you spawn multiple models and do not set this argument, all controller servers will try to use the default port and they will crash. Defaults to ``default``.
+``joysticks``
+  The joystick numbers for the joysticks that the Joy nodes of each model listen to. If you spawn multiple models, you must specify different joysticks for each model, otherwise parts of the communication system will crash. If you spawn multiple models and do not set this argument, all Joy nodes will try to use the default joystick and they will crash. Defaults to ``default``.
+``spawn_x_coords``
+  The spawning x coordinates of each model. Defaults to ``default``.
+``spawn_y_coords``
+  The spawning y coordinates of each model. Defaults to ``default``.
+``spawn_z_coords``
+  The spawning z coordinates of each model. Defaults to ``default``.
+``digsite_x_coords``
+  In autonomous mode, the x coordinates of the target digsites for each model. Defaults to ``default``.
+``digsite_y_coords``
+  In autonomous mode, the y coordinates of the target digsites for each model. Defaults to ``default``.
+``world``
+  The world filename that the simulation loads. Defaults to ``default``.
+``debug``
+  Toggle debugging information in the terminal. Defaults to ``default``.
+``paused``
+  Start the simulation paused. Defaults to ``default``.
+``verbose``
+  Toggle verbose information in the terminal. Defaults to ``default``.
+``show_gui``
+  Toggle whether the GUI is displayed or not. Defaults to ``default``.
+``recording``
+  Toggle whether the simulation is recording or not. Defaults to ``default``.
+``use_sim_time``
+  Toggle whether to use the simulation time or not. Defaults to ``default``.
+``enable_real_odometry``
+  Enable real odometry over simulated odometry. Defaults to ``default``.
 
 Examples
 --------
