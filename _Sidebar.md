@@ -1,13 +1,13 @@
-[[Home]]   
-[[Getting Started]]  
-[[Contributing Guidelines]]  
-[[Scripts]]  
-[[Testing]]   
+[[Home]]  
+[[Requirements]]   
+[[Architecture Overview]]  
 
-**Technologies Used**
-* [[ROS]] 
-* [[Gazebo]] 
-  * [[Blender Modeling]]
+Technologies  
+├ [[ROS]]  
+├ [[Viso2]]  
+├ [[Gazebo]]  
+├ [[React Native]]  
+└ [[Blender Modeling]]  
  
 [[Communication Packages]]  
 ├ [[ezrassor_controller_server]]  
