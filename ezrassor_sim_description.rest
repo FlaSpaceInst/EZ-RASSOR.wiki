@@ -1,0 +1,28 @@
+Summary
+-------
+The ``ezrassor_sim_control`` package defines the actual look of the EZ-RASSOR model inside of the simulation environment. The URDF format in conjunction with Xacro is used to define the properties of the EZ-RASSOR model, and ROS has built-in support for these formats. This package also defines the scale and pose of the robot model with its various parts. 
+
+Inputs/Outputs
+--------------
+This package uses custom model meshes to display the EZ-RASSOR. All of these meshes are contained inside of the ``/meshes`` folder. For more information on these meshes, please see [[Blender Modeling]].
+
+Launch Files
+------------
+model.launch
+~~~~~~~~~~~~   
+This launch file generates the full robot description by parsing through the Xacro files and  passing that input to the ``spawn_model`` Gazebo package. It also launches the ``robot_state_publisher`` node so that state positions can be published to ``tf``. All possible arguments are listed below:
+
+``model_id``
+  The ID number of the model. Defaults to ``0``.
+``spawn_x_coord``
+  The x coordinate of this model's spawn point. Defaults to ``0``.
+``spawn_y_coord``
+  The y coordinate of this model's spawn point. Defaults to ``0``.
+``spawn_z_coord``
+  The z coordinate of this model's spawn point. Defaults to ``0.2``.
+``yaw``
+  The initial yaw rotation of the model. Defaults to ``0``.
+``roll``
+  The initial roll rotation of the model. Defaults to ``0``.
+``pitch``
+  The initial pitch rotation of the model. Defaults to ``0``.
