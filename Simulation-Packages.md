@@ -1,12 +1,6 @@
-## Summary  
-The simulation packages are a collection of packages that are directly related to running and operating the Gazebo simulation.    
-
-For more information on the simulation packages, check out their Wiki pages.  
+The simulation component of the EZ-RASSOR contains all packages that are directly related to running and operating the Gazebo simulation. This component is split into three packages (as is convention), with the control systems inside of ``sim_control``, the model contained within ``sim_description``, and the Gazebo worlds located inside ``sim_gazebo``.
   
 **packages/simulation**   
 ├── [[ezrassor_sim_control]]  
 ├── [[ezrassor_sim_description]]  
 └── [[ezrassor_sim_gazebo]]
-
-## Usage   
-Each package within this package has its own set of launch files. There are no launch files that sit in the root simulation folder and this is by design; any launch files that will need to reference multiple packages exist inside of the **extras** package. 
