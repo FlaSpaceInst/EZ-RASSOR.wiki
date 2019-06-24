@@ -1,3 +1,5 @@
 Summary
 -------
 `React Native <https://facebook.github.io/react-native/>`_ is the mobile platform that we are using to control the EZ-RASSOR on Android or iOS. This was chosen because React Native is cross-platform, allowing us to easily send movement commands over HTTP methods to whichever ROS Master is operating the robot. 
+
+.. image:: images/ez-rassor-controller-small.png
