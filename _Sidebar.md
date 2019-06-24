@@ -3,7 +3,7 @@
 [[Architecture Overview]]  
 
 Technologies  
-├ [[ROS]]  
+├ [[ROS 1]]  
 ├ [[Viso2]]  
 ├ [[Gazebo]]  
 ├ [[React Native]]  
