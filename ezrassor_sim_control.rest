@@ -16,19 +16,17 @@ The following is a list of topic inputs and outputs, with each topic's type show
   node <- /back_drum_instructions [std_msgs/Float32]
 
   OUTPUTS
-  node -> /arm_front_velocity_controller
-  node -> /arm_back_velocity_controller
-  node -> /drum_front_velocity_controller
-  node -> /drum_back_velocity_controller
-  node -> /left_wheel_front_velocity_controller
-  node -> /left_wheel_back_velocity_controller
-  node -> /right_wheel_front_velocity_controller
-  node -> /right_wheel_back_velocity_controller
+  node -> /arm_front_velocity_controller/command [std_msgs/Float64]
+  node -> /arm_back_velocity_controller/command [std_msgs/Float64]
+  node -> /drum_front_velocity_controller/command [std_msgs/Float64]
+  node -> /drum_back_velocity_controller/command [std_msgs/Float64]
+  node -> /left_wheel_front_velocity_controller/command [std_msgs/Float64]
+  node -> /left_wheel_back_velocity_controller/command [std_msgs/Float64]
+  node -> /right_wheel_front_velocity_controller/command [std_msgs/Float64]
+  node -> /right_wheel_back_velocity_controller/command [std_msgs/Float64]
 
-## Launch File(s)
-> **model_controls.launch**   
-> 
-> Description: Spawns the EZ-RASSOR joint controllers so that they can receive data and starts the python nodes for the arms_driver, wheels_driver, and drums driver. 
->
-> Arguments:   
-> * **id** (default="") | The robot ID number   
+Launch Files
+------------
+model_controls.launch
+~~~~~~~~~~~~~~~~~~~~~ 
+This launch file spawns the EZ-RASSOR joint controllers so that they can receive data. It also starts the Python nodes that translate data for the arms, wheels, and drums.  
