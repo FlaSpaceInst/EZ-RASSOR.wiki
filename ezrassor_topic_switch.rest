@@ -58,5 +58,20 @@ Launch a topic switch that listens for ``Float32`` messages on ``/primary`` and 
   rostopic echo /output
 
   # Publish several float data points to /primary and /secondary
-  # in terminal five. Only the X
-  rostopic pub 
+  # in terminal five. Only the the numbers published to /primary
+  # will show up in /output.
+  rostopic pub /primary std_msgs/Float32 "data: 13.37" -1 &
+  rostopic pub /primary std_msgs/Float32 "data: 9001.0" -1 &
+  rostopic pub /secondary std_msgs/Float32 "data: 40.2" -1 &
+  rostopic pub /secondary std_msgs/Float32 "data: 100.0" -1 &
+  
+  # Toggle the topic switch to make /secondary the dominant topic
+  # in terminal five.
+  rostopic pub /secondary_override_toggle std_msgs/Bool "data: true" -1 &
+
+  # Publish more data to /primary and /secondary in terminal five.
+  # Only the numbers published to /secondary will show up in /output.
+  rostopic pub /primary std_msgs/Float32 "data: -10000.00001" -1 &
+  rostopic pub /primary std_msgs/Float32 "data: 77.77" -1 &
+  rostopic pub /secondary std_msgs/Float32 "data: 19.69" -1 &
+  rostopic pub /secondary std_msgs/Float32 "data: 19.63" -1 &
