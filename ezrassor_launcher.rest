@@ -4,6 +4,8 @@ The ``ezrassor_launcher`` package contains no nodes. Instead, it provides a coll
 
 Launch Files
 ------------
+Note that many arguments in the following launch files default to "default". This means that the arguments defer to whatever the defaults happen to be in lower-level launch files, such as ``controller_server.launch``. Additionally, many arguments are not needed in different configurations, for example in the ``configurable_communication.launch`` file, if ``control_methods`` is set to only ``gamepad`` then the ``port`` argument is unnecessary.
+
 configurable_communication.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 This launch file initializes the EZ-RASSOR communication system, including all necessary nodes for autonomous control, mobile app control, and/or gamepad control. The ``control_methods`` argument determines which of these subcomponents is initialized. All possible arguments are listed below:
@@ -20,8 +22,6 @@ This launch file initializes the EZ-RASSOR communication system, including all n
   In autonomous mode, the y coordinate of the target digsite. Defaults to ``default``.
 ``enable_real_odometry``
   Enable real odometry over simulated odometry. Defaults to ``default``.
-
-Note that many arguments default to "default". This means that the arguments defer to whatever the default happens to be in lower-level launch files, such as ``controller_server.launch``. Additionally, many arguments are not needed in different configurations, for example if ``control_methods:=gamepad`` then the ``port`` argument is unnecessary.
 
 configurable_simulation.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
