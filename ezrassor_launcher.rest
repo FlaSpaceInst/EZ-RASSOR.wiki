@@ -1,6 +1,8 @@
 Summary
 -------
-The ``ezrassor_launcher`` package contains no nodes. Instead, it provides a collection of launch files designed to launch any combination of other launch files, nodes, and/or components of the EZ-RASSOR system. Typically, launch files that only initialize nodes within a single EZ-RASSOR package are located in the same package as the nodes they initialize. Launch files that launch nodes from multiple EZ-RASSOR packages are located in this package. This package also serves as the main interaction point for most end users: people who plan to install and run this software will usually only call these launch files. The launch files in this package are purposely more user-friendly as a consequence.
+The ``ezrassor_launcher`` package contains no nodes. Instead, it provides a collection of launch files designed to launch any combination of other launch files, nodes, and/or components of the EZ-RASSOR system. Typically, launch files that only initialize nodes within a single EZ-RASSOR package are located in the same package as the nodes they initialize. Launch files that launch nodes from multiple EZ-RASSOR packages are located in this package. 
+
+This package also serves as the main interaction point for most end users: people who plan to install and run this software will usually only call these launch files. The launch files in this package are purposely more user-friendly as a consequence.
 
 Launch Files
 ------------
@@ -68,32 +70,44 @@ This launch file starts up BATTLE BOTS! Four robots, four apps, three minutes of
 
 Examples
 --------
-Launch the controller server and publish directly to the topics that the simulation typically reads from:
+Launch the simulation with a single EZ-RASSOR, controllable via a gamepad:
 ::
-  roslaunch ezrassor_controller_server controller_server.launch \
-      wheel_instructions_topic:=wheel_instructions \
-      front_arm_instructions_topic:=front_arm_instructions \
-      back_arm_instructions_topic:=back_arm_instructions \
-      front_drum_instructions_topic:=front_drum_instructions \
-      back_drum_instructions_topic:=back_drum_instructions
+  roslaunch ezrassor_launcher configurable_simulation.launch \
+      control_methods:=gamepad
 
-Launch a controller server on port 9001 that publishes to non-standard topics, send a POST request to the controller server using ``curl``, and observe the result (requires four open terminals):
+Launch the simulation with a single EZ-RASSOR that is controlled autonomously and/or with the mobile app (on port 8082):
 ::
-  # Launch the controller server in terminal one.
-  roslaunch ezrassor_controller_server controller_server.launch \
-      port:=9001 \
-      wheel_instructions_topic:=wi \
-      front_arm_instructions_topic:=fai \
-      back_arm_instructions_topic:=bai \
-      front_drum_instructions_topic:=fdi \
-      back_drum_instructions_topic:=bdi
-  
-  # Echo the /wi topic in terminal two.
-  rostopic echo /wi
-  
-  # Echo the /fdi topic in terminal three.
-  rostopic echo /fdi
-  
-  # Send a post request from terminal four.
-  curl localhost:9001 \
-      -d '{"wheel_instruction" : "forward", "front_drum_instruction" : -1}'
+  roslaunch ezrassor_launcher configurable_simulation.launch \
+      control_methods:="autonomy app" \
+      ports:="8082"
+
+Launch the simulation with three EZ-RASSORs operating autonomously. The EZ-RASSORs each have a different initial target digsite:
+::
+  roslaunch ezrassor_launcher configurable_simulation.launch \
+      control_methods:=autonomy \
+      robot_count:=3 \
+      spawn_x_coords:="1 1.5 2" \
+      spawn_y_coords:="1 1.5 2" \
+      digsite_x_coords:="4 -8 12" \
+      digsite_y_coords:="-4 8 -12"
+
+Launch the simulation with two EZ-RASSORs that is controlled autonomously and/or via gamepads. A few Gazebo options are also toggled:
+::
+  roslaunch ezrassor_launcher configurable_simulation.launch \
+      control_methods:="gamepad autonomy" \
+      robot_count:=2 \
+      joysticks:="0 1" \
+      spawn_x_coords:="1 1 -1" \
+      spawn_y_coords:="1 -1 1" \
+      digsite_x_coords:="4 4 -4" \
+      digsite_y_coords:="4 -4 4" \
+      debug:=true \
+      verbose:=true \
+      use_sim_time:=false
+
+Launch the communication system for a single robot that is controllable with all three methods:
+::
+  roslaunch ezrassor_launcher configurable_communication.launch \
+      control_methods:="gamepad app autonomy" \
+      joystick:=1 \
+      port:=8083
