@@ -1,5 +1,13 @@
 Summary
--------
+------
 `React Native <https://facebook.github.io/react-native/>`_ is the mobile platform that we are using to control the EZ-RASSOR on Android or iOS. This was chosen because React Native is cross-platform, allowing us to easily send movement commands over HTTP methods to whichever ROS Master is operating the robot. 
 
 .. image:: images/ez-rassor-controller.jpg
+
+Installation
+------------
+You can get the current build for our application by navigating to https://expo.io/@camilozano/ControllerApp and following the prompts to download the application. Once it is up and running, locate the Local IPv4 address of the machine that is running ROS Master. With this in hand, click on the search bar in the top left of the application and replace the IP address with the IP address for your machine, remembering to enter the port number at the end (typically 8080). At the end, you should end up with an IP address that looks something like ``192.168.0.214:8080``
+
+Usage
+-----
+Using the application should be fairly easy. All of the controls that can be used are visible on the main screen. Please note that in our current version, multi-touch is not supported. Therefore, moving the robot and operating the drums will have to be two separate operations. We intend on removing this limitation in future versions but encountered a roadblock with React Native when we were began development. 
