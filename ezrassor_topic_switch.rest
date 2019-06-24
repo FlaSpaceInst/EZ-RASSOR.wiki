@@ -1,6 +1,6 @@
 Summary
 -------
-The ezrassor_topic_switch routes information from a dominant input topic to an output topic while blocking a recessive input topic. The dominance of these two topics may be "switched" back and forth with an auxiliary "toggle" topic. This is primarily useful during operation of the EZ-RASSOR in "dual mode," where both autonomous control and manual control are enabled. In dual mode, when an autonomous routine is requested manual controls are blocked using topic switches until the autonomous controller relinquishes control back to the user. Topic switches are an optional part of the system and are only employed in dual mode.
+The ezrassor_topic_switch routes information from a dominant input topic to an output topic while blocking a recessive input topic. The dominance of these two topics may be "switched" back and forth with an auxiliary "toggle" topic. This is primarily useful during operation of the EZ-RASSOR in "dual mode," when both autonomous control and manual control are enabled. In dual mode, when an autonomous routine is requested manual controls are blocked using topic switches until the autonomous controller relinquishes control back to the user. Topic switches are an optional part of the system and are only employed in dual mode.
 
 Inputs/Outputs
 --------------
@@ -21,7 +21,7 @@ This launch file spins up a single topic switch node. This node is configured vi
 ``output_topic``
   The topic that the switch outputs all routed information to.
 ``topic_type_module``
-  The name of the Python module that contains the message type that the primary and secondary topics handle. Examples include ``std_msgs.msg`` and ``geometry_msgs.msg``. Custom modules are also supported.
+  The name of the Python message module that the primary and secondary topics handle. Examples include ``std_msgs.msg`` and ``geometry_msgs.msg``. Custom modules are also supported.
 ``topic_type_class``
   The name of the message class that the primary and secondary topics handle. Examples include ``Int8`` and ``Twist``. Custom classes are also supported.
 
@@ -37,7 +37,7 @@ Launch a topic switch that listens to manual and autonomous wheel instructions, 
       topic_type_module:="geometry_msgs.msg" \
       topic_type_class:=Twist
 
-Launch a topic switch that listens for ``Float32`` messages on ``/primary`` and ``/secondary``. Echo the ``/primary``, ``/secondary``, and ``/output`` topics. Then, publish a bunch of data points to ``/primary``, ``/secondary``, and ``/secondary_toggle_switch`` and observe the results (you'll need five terminals for this):
+Launch a topic switch that listens for ``Float32`` messages on ``/primary`` and ``/secondary``, then echo the ``/primary``, ``/secondary``, and ``/output`` topics. Finally, publish a bunch of data points to ``/primary``, ``/secondary``, and ``/secondary_toggle_switch`` topics and observe the results (you'll need five terminals for this):
 ::
   # Launch the topic switch in terminal one.
   roslaunch ezrassor_topic_switch topic_switch.launch \
