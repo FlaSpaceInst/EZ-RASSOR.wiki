@@ -1,6 +1,6 @@
 Summary
 -------
-The ezrassor_topic_switch routes information from a dominant input topic to an output topic while blocking a recessive input topic. The dominance of these two topics may be "switched" back and forth with an auxiliary "toggle" topic. This is primarily useful during operation of the EZ-RASSOR in "dual mode," when both autonomous control and manual control are enabled. In dual mode, when an autonomous routine is requested manual controls are blocked using topic switches until the autonomous controller relinquishes control back to the user. Topic switches are an optional part of the system and are only employed in dual mode.
+The ``ezrassor_topic_switch`` routes information from a dominant input topic to an output topic while blocking a recessive input topic. The dominance of these two topics may be "switched" back and forth with an auxiliary "toggle" topic. This is primarily useful during operation of the EZ-RASSOR in "dual mode," when both autonomous control and manual control are enabled. In dual mode, when an autonomous routine is requested manual controls are blocked using topic switches until the autonomous controller relinquishes control back to the user. Topic switches are an optional part of the system and are only employed in dual mode.
 
 Inputs/Outputs
 --------------
