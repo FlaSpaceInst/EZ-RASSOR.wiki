@@ -46,19 +46,19 @@ This launch file initializes the EZ-RASSOR simulation. It loads the world, spawn
 ``digsite_y_coords``
   In autonomous mode, the y coordinates of the target digsites for each model. Defaults to ``default``.
 ``world``
-  The world filename that the simulation loads. Defaults to ``default``.
+  The world filename that the simulation loads. Defaults to ``base``.
 ``debug``
-  Toggle debugging information in the terminal. Defaults to ``default``.
+  Start ``gzserver`` in debug mode using ``gdb``. Defaults to ``false``.
 ``paused``
-  Start the simulation paused. Defaults to ``default``.
+  Start the simulation paused. Defaults to ``false``.
 ``verbose``
-  Toggle verbose information in the terminal. Defaults to ``default``.
+  Show verbose information in the terminal. Defaults to ``false``.
 ``show_gui``
-  Toggle whether the GUI is displayed or not. Defaults to ``default``.
+  Toggle whether the GUI is displayed or not. Defaults to ``true``.
 ``recording``
-  Toggle whether the simulation is recording or not. Defaults to ``default``.
+  Toggle Gazebo state log recording. Defaults to ``false``.
 ``use_sim_time``
-  Toggle whether to use the simulation time or not. Defaults to ``default``.
+  Use Gazebo-published simulation time over the ROS topic ``/clock`` for ROS nodes. Defaults to ``true``.
 ``enable_real_odometry``
   Enable real odometry over simulated odometry. Defaults to ``default``.
 
