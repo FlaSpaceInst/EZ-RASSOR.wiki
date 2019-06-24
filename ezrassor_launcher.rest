@@ -36,11 +36,11 @@ This launch file initializes the EZ-RASSOR simulation. It loads the world, spawn
 ``joysticks``
   The joystick numbers for the joysticks that the Joy nodes of each model listen to. If you spawn multiple models, you must specify different joysticks for each model, otherwise parts of the communication system will crash. If you spawn multiple models and do not set this argument, all Joy nodes will try to use the default joystick and they will crash. Defaults to ``default``.
 ``spawn_x_coords``
-  The x coordinates of each model's spawn point. Defaults to ``default``.
+  The x coordinates for each model's spawn point. Defaults to ``default``.
 ``spawn_y_coords``
-  The y coordinates of each model's spawn point. Defaults to ``default``.
+  The y coordinates for each model's spawn point. Defaults to ``default``.
 ``spawn_z_coords``
-  The z coordinates of each model's spawn point. Defaults to ``default``.
+  The z coordinates for each model's spawn point. Defaults to ``default``.
 ``digsite_x_coords``
   In autonomous mode, the x coordinates of the target digsites for each model. Defaults to ``default``.
 ``digsite_y_coords``
