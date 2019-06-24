@@ -1,0 +1,34 @@
+Summary
+-------
+The ``ezrassor_sim_control`` package subscribes to several instruction topics and converts those values into data that can be sent directly to the EZ-RASSOR's joint controllers, based on joint mappings in the ``default_position_controllers.yaml`` file. These joint controllers then move the robot's drums, arms, and wheels in the simulation.   
+
+The data conversion performed in this package is especially necessary to apply a constant speed modifier to each instruction. Each python node in the ``ezrassor_sim_control`` package has a ``max_speed`` variable which serves as this modifier.
+
+Inputs/Outputs
+--------------
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets.
+::
+  INPUTS
+  node <- /wheel_instructions [geometry_msgs/Twist]
+  node <- /front_arm_instructions [std_msgs/Float32]
+  node <- /back_arm_instructions [std_msgs/Float32]
+  node <- /front_drum_instructions [std_msgs/Float32]
+  node <- /back_drum_instructions [std_msgs/Float32]
+
+  OUTPUTS
+  node -> /arm_front_velocity_controller
+  node -> /arm_back_velocity_controller
+  node -> /drum_front_velocity_controller
+  node -> /drum_back_velocity_controller
+  node -> /left_wheel_front_velocity_controller
+  node -> /left_wheel_back_velocity_controller
+  node -> /right_wheel_front_velocity_controller
+  node -> /right_wheel_back_velocity_controller
+
+## Launch File(s)
+> **model_controls.launch**   
+> 
+> Description: Spawns the EZ-RASSOR joint controllers so that they can receive data and starts the python nodes for the arms_driver, wheels_driver, and drums driver. 
+>
+> Arguments:   
+> * **id** (default="") | The robot ID number   
