@@ -1,10 +1,10 @@
 Summary
 -------
-The ezrassor_topic_switch routes information from a dominant input topic to an output topic while blocking a recessive input topic. The dominance of these two topics may be "switched" back and forth with an auxiliary toggle topic. This is primarily useful during operation of the EZ-RASSOR in "dual mode," where both autonomous control and manual control are enabled. When an autonomous routine is requested, manual controls are blocked using topic switches until the autonomous controller relinquishes control back to the user.
+The ezrassor_topic_switch routes information from a dominant input topic to an output topic while blocking a recessive input topic. The dominance of these two topics may be "switched" back and forth with an auxiliary "toggle" topic. This is primarily useful during operation of the EZ-RASSOR in "dual mode," where both autonomous control and manual control are enabled. In dual mode, when an autonomous routine is requested manual controls are blocked using topic switches until the autonomous controller relinquishes control back to the user. Topic switches are an optional part of the system and are only employed in dual mode.
 
 Inputs/Outputs
 --------------
-The topic switch monitors two input topics, a primary topic configured during launch, and a secondary topic configured during launch. These topics must publish the same type of data as each other, but that type can be anything supported by ROS. The topic switch can be toggled using the /secondary_override_toggle topic. Data is output to an output topic that is configured during launch.
+The topic switch monitors two input topics: a primary topic configured during launch, and a secondary topic configured during launch. These topics must publish the same type of data as each other, but that type can be anything supported by ROS. The topic switch can be toggled using the /secondary_override_toggle topic. Data is output to an output topic that is configured during launch.
 
 Launch Files
 ------------
@@ -12,47 +12,30 @@ topic_switch.launch
 ~~~~~~~~~~~~~~~~~~~
 This launch file spins up a single topic switch node. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below:
 
-``port``
-  The port that the server listens on. Defaults to "8080".
-``wheel_instructions_topic``
-  The topic that wheel instructions are published to.
-``front_arm_instructions_topic``
-  The topic that front arm instructions are published to.
-``back_arm_instructions_topic``
-  The topic that back arm instructions are published to.
-``front_drum_instructions_topic``
-  The topic that front drum instructions are published to.
-``back_drum_instructions_topic``
-  The topic that back drum instructions are published to.
+``node_name``
+  The topic switch's name. It must be unique in the switch's namespace.
+``primary_topic``
+  The primary input topic that the switch listens to. This topic is initially the dominant topic.
+``secondary_topic``
+  The secondary input topic that the switch listens to. This topic is initially the recessive topic.
+``output_topic``
+  The topic that the switch outputs all routed information to.
+``topic_type_module``
+  The name of the Python module that contains the message type that the primary and secondary topics handle. Examples include ``std_msgs.msg`` and ``geometry_msgs.msg``. Custom modules are also supported.
+``topic_type_class``
+  The name of the message class that the primary and secondary topics handle. Examples include ``Int8`` and ``Twist``. Custom classes are also supported.
 
 Examples
 --------
-Launch the controller server and publish directly to the topics that the simulation typically reads from:
+Launch a topic switch that listens to manual and autonomous wheel instructions, and then publishes dominant instructions to ``/wheel_instructions``:
 ::
-  roslaunch ezrassor_controller_server \
-      wheel_instructions_topic:=wheel_instructions \
-      front_arm_instructions_topic:=front_arm_instructions \
-      back_arm_instructions_topic:=back_arm_instructions \
-      front_drum_instructions_topic:=front_drum_instructions \
-      back_drum_instructions_topic:=back_drum_instructions
+  roslaunch ezrassor_topic_switch \
+      node_name:=wheel_switcher \
+      primary_topic:=manual_wheel_instructions \
+      secondary_topic:=autonomous_wheel_instructions \
+      output_topic:=wheel_instructions \
+      topic_type_module:="geometry_msgs.msg" \
+      topic_type_class:=Twist
 
-Launch a controller server on port 9001 that publishes to non-standard topics, send a POST request to the controller server using ``curl``, and observe the result (requires 4 open terminals):
+Launch a topic switch that listens for ``Float32`` messages on ``/primary`` and ``/secondary``. Subscribe to ``/primary``, ``/secondary``, and ``/output``. Then, publish a bunch of data points to ``/primary``, ``/secondary``, and ``/secondary_toggle_switch`` to see what happens:
 ::
-  # Launch the controller server in terminal 1.
-  roslaunch ezrassor_controller_server \
-      port:=9001 \
-      wheel_instructions_topic:=wi \
-      front_arm_instructions_topic:=fai \
-      back_arm_instructions_topic:=bai \
-      front_drum_instructions_topic:=fdi \
-      back_drum_instructions_topic:=bdi
-  
-  # Echo the /wi topic in terminal 2.
-  rostopic echo /wi
-  
-  # Echo the /fdi topic in terminal 3.
-  rostopic echo /fdi
-  
-  # Send a post request from terminal 4.
-  curl localhost:9001 \
-      -d '{"wheel_instruction" : "forward", "front_drum_instruction" : -1}'
