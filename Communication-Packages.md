@@ -1,12 +1,6 @@
-## Summary  
-Please add a relevant summary here.
+The communication component of the EZ-RASSOR handles processing inputs from controllers, apps, and autonomous control routines, before routing these processed inputs into the simulation and/or the hardware controllers of the robot. Each package in the communication component is completely independent and configurable, so these packages can be dragged and dropped into other projects, or configured in interesting and unexpected ways to suit the needs of the EZ-RASSOR's users.
 
-For more information on the communication packages, check out their Wiki pages.  
-  
 **packages/communication**   
 ├── [[ezrassor_controller_server]]  
 ├── [[ezrassor_joy_translator]]  
-└── [[earassor_topic_switch]]
-
-## Usage   
-Each package within this package has its own set of launch files. There are no launch files that sit in the root communication folder and this is by design; any launch files that will need to reference multiple packages exist inside of the **extras** package. 
+└── [[ezrassor_topic_switch]]
