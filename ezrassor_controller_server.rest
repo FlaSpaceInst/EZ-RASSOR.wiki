@@ -21,14 +21,19 @@ The controller server listens on a port for HTTP JSON requests that contain inst
 
 *The domain of each field is shown in brackets. All of these fields are optional (partial instructions are valid).*
 
-The controller server outputs partial instructions to several topics.
+The following is a list of inputs and outputs, with each input/output's type shown in brackets.
 ::
-  autonomous toggles -> /autonomous_toggles
-  target coordinates -> /target_coordinates
-  front arm instructions -> front_arm_instructions_topic configured at launch
-  back arm instructions -> back_arm_instructions_topic configured at launch
-  front drum instructions -> front_drum_instructions_topic configured at launch
-  back drum instructions -> back_drum_instructions_topic configured at launch
+  INPUTS
+  node <- HTTP POST requests on port configured at launch [JSON]
+
+  OUTPUTS
+  node -> /autonomous_toggles [std_msgs/Int8]
+  node -> /target_coordinates [geometry_msgs/Point]
+  node -> wheel instructions topic configured at launch [geometry_msgs/Twist]
+  node -> front arm instructions topic configured at launch [std_msgs/Float32]
+  node -> back arm instructions topic configured at launch [std_msgs/Float32]
+  node -> front drum instructions topic configured at launch [std_msgs/Float32]
+  node -> back drum instructions topic configured at launch [std_msgs/Float32]
 
 Launch Files
 ------------
