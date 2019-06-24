@@ -19,6 +19,13 @@ The following is a list of topic inputs and outputs, with each topic's type show
 
 Scripts
 -------
+initialize_joy
+~~~~~~~~~~~~~~
+This script will change the EZ-RASSOR's default joystick to your active joystick. To run this script, call it with rosrun like this:
+::
+  rosrun ezrassor_joy_translator initialize_joy
+
+Afterwards, follow the instructions on your screen to set your default joystick. Note that this script only works in installed environments (e.g. when you have fully installed the EZ-RASSOR project, or at minimum when you have installed this specific package). If you are modifying the code in ``ezrassor_joy_translator`` and don't have this package permanently installed: pass your joystick number to the launch files you are working with instead to ensure your controller works.
 
 Launch Files
 ------------
@@ -50,7 +57,7 @@ Launch a joy translator that publishes directly to the topics that the simulatio
       front_drum_instructions_topic:=front_drum_instructions \
       back_drum_instructions_topic:=back_drum_instructions
 
-Launch a joy translator that listens to joystick ``/dev/js1`` and publishes to ``manual_*_instructions`` topics:
+Launch a joy translator that listens to joystick ``/dev/input/js1`` and publishes to ``manual_*_instructions`` topics:
 ::
   roslaunch ezrassor_joy_translator joy_translator.launch \
       joystick:=1 \
