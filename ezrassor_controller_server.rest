@@ -53,7 +53,7 @@ Examples
 --------
 Launch the controller server and publish directly to the topics that the simulation typically reads from:
 ::
-  roslaunch ezrassor_controller_server \
+  roslaunch ezrassor_controller_server controller_server.launch \
       wheel_instructions_topic:=wheel_instructions \
       front_arm_instructions_topic:=front_arm_instructions \
       back_arm_instructions_topic:=back_arm_instructions \
@@ -63,7 +63,7 @@ Launch the controller server and publish directly to the topics that the simulat
 Launch a controller server on port 9001 that publishes to non-standard topics, send a POST request to the controller server using ``curl``, and observe the result (requires four open terminals):
 ::
   # Launch the controller server in terminal one.
-  roslaunch ezrassor_controller_server \
+  roslaunch ezrassor_controller_server controller_server.launch \
       port:=9001 \
       wheel_instructions_topic:=wi \
       front_arm_instructions_topic:=fai \
