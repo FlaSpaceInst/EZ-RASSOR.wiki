@@ -4,22 +4,24 @@ The ``ezrassor_launcher`` package contains no nodes. Instead, it provides a coll
 
 Launch Files
 ------------
-controller_server.launch
+configurable_communication.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~
-This launch file spins up a single controller server node. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below:
+This launch file initializes the EZ-RASSOR communication system, including all necessary nodes for autonomous control, mobile app control, and/or gamepad control. The ``control_methods`` argument determines which of these subcomponents is initialized. All possible arguments are listed below:
 
+``control_methods``
+  A space-separated list of control methods. Three control types are supported: ``app``, ``gamepad``, and ``autonomy``.
 ``port``
-  The port that the server listens on. Defaults to "8080".
-``wheel_instructions_topic``
-  The topic that wheel instructions are published to.
-``front_arm_instructions_topic``
-  The topic that front arm instructions are published to.
-``back_arm_instructions_topic``
-  The topic that back arm instructions are published to.
-``front_drum_instructions_topic``
-  The topic that front drum instructions are published to.
-``back_drum_instructions_topic``
-  The topic that back drum instructions are published to.
+  The port that the controller server listens on. Defaults to ``default``.
+``joystick``
+  The joystick number that Joy listens to. Defaults to ``default``.
+``digsite_x_coord``
+  In autonomous mode, this argument specifies the x coordinate of the target digsite. Defaults to ``default``.
+``digsite_y_coord``
+  In autonomous mode, this argument specifies the x coordinate of the target digsite. Defaults to ``default``.
+``enable_real_odometry``
+  Enable real odometry over simulated odometry. Defaults to ``default``.
+
+Note that many arguments default to "default". This means that the arguments defer to whatever the defaults happen to be in lower-level launch files, such as ``controller_server.launch``. Many arguments are not needed in different configurations, for example if ``control_methods:=gamepad`` then the ``port`` argument is simply ignored.
 
 Examples
 --------
