@@ -1,39 +1,6 @@
 Summary
 -------
-The ezrassor_dashboard c listens for robot instructions on the local area network. Instructions are parsed and routed to the appropriate ROS topics as they are received. The instructions detected by the controller server typically originate from the mobile controller application, and may include commands to move the robot forward, backward, or to rotate the robot's drums (among other things).
-
-Inputs/Outputs
---------------
-The controller server listens on a port for HTTP JSON requests that contain instructions. The format of one of these JSON requests is as follows:
-::
-  {
-      "autonomous_toggles" : int [0, 1, 2, 4, 8],
-      "target_coordinate" : {
-          "x" : float [any],
-          "y" : float [any]
-      },
-      "wheel_instruction" : string [forward, backward, left, right],
-      "front_arm_instruction" : float [-1.0 to 1.0],
-      "back_arm_instruction" : float [-1.0 to 1.0],
-      "front_drum_instruction" : float [-1.0 to 1.0],
-      "back_drum_instruction" : float [-1.0 to 1.0]
-  }
-
-*The domain of each field is shown in brackets. All of these fields are optional (partial instructions are valid).*
-
-The following is a list of inputs and outputs, with each input/output's type shown in brackets.
-::
-  INPUTS
-  node <- HTTP POST requests on port configured at launch [JSON]
-
-  OUTPUTS
-  node -> /autonomous_toggles [std_msgs/Int8]
-  node -> /target_coordinates [geometry_msgs/Point]
-  node -> wheel instructions topic configured at launch [geometry_msgs/Twist]
-  node -> front arm instructions topic configured at launch [std_msgs/Float32]
-  node -> back arm instructions topic configured at launch [std_msgs/Float32]
-  node -> front drum instructions topic configured at launch [std_msgs/Float32]
-  node -> back drum instructions topic configured at launch [std_msgs/Float32]
+The ``ezrassor_launcher`` package contains no nodes. Instead, it provides a collection of launch files designed to launch any combination of other launch files, nodes, and/or components of the EZ-RASSOR system. Typically, launch files that only initialize nodes within a single EZ-RASSOR package are located in the same package as the nodes they initialize. Launch files that launch nodes from multiple EZ-RASSOR packages are located in this package. This package also serves as the main interaction point for most end users: people who plan to install and run this software will usually only call these launch files. The launch files in this package are purposely more user-friendly as a consequence.
 
 Launch Files
 ------------
