@@ -15,11 +15,11 @@ This launch file generates the full robot description by parsing through the Xac
 ``model_id``
   The ID number of the model. Defaults to ``0``.
 ``spawn_x_coord``
-  The x coordinate of this model's spawn point. Defaults to ``0``.
+  The x coordinate for this model's spawn point. Defaults to ``0``.
 ``spawn_y_coord``
-  The y coordinate of this model's spawn point. Defaults to ``0``.
+  The y coordinate for this model's spawn point. Defaults to ``0``.
 ``spawn_z_coord``
-  The z coordinate of this model's spawn point. Defaults to ``0.2``.
+  The z coordinate for this model's spawn point. Defaults to ``0.2``.
 ``yaw``
   The initial yaw rotation of the model. Defaults to ``0``.
 ``roll``
