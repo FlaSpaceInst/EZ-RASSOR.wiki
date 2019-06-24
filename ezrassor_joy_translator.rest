@@ -1,6 +1,6 @@
 Summary
 -------
-Joy converts gamepad actions (like button presses) into ROS messages. These messages are then translated by the ``ezrassor_joy_translator`` into the appropriate message types required for the rest of the EZ-RASSOR system.
+`Joy`_ converts gamepad actions (like button presses) into ROS messages. These messages are then translated by the ``ezrassor_joy_translator`` into the appropriate message types required for the rest of the EZ-RASSOR system.
 
 Inputs/Outputs
 --------------
@@ -59,3 +59,5 @@ Launch a joy translator that listens to joystick ``/dev/js1`` and publishes to `
       back_arm_instructions_topic:=manual_back_arm_instructions \
       front_drum_instructions_topic:=manual_front_drum_instructions \
       back_drum_instructions_topic:=manual_back_drum_instructions
+
+.. _`Joy`: http://wiki.ros.org/joy
