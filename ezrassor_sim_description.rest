@@ -10,7 +10,7 @@ Launch Files
 ------------
 model.launch
 ~~~~~~~~~~~~   
-This launch file generates the full robot description by parsing through the Xacro files and  passing that input to the ``spawn_model`` Gazebo package. It also launches the ``robot_state_publisher`` node so that state positions can be published to ``tf``. All possible arguments are listed below:
+This launch file generates the full robot description by parsing through the Xacro files and passing that input to the ``spawn_model`` Gazebo package. It also launches the external ROS node ``robot_state_publisher`` for joint states. All possible arguments are listed below:
 
 ``model_id``
   The ID number of the model. Defaults to ``0``.
