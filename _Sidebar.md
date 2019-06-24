@@ -20,7 +20,7 @@
 └─ [[ezrassor_sim_gazebo]]  
 
 [[Autonomy Packages]]  
-└─ [[ezrassor_autonomous_control]]  
+└─[[ezrassor_autonomous_control]]  
 
 [[Extra Packages]]  
 └─ [[ezrassor_launcher]]  
