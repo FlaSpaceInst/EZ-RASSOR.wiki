@@ -1,6 +1,6 @@
 Summary
 -------
-The ezrassor_controller_server listens for robot instructions on the local area network. Instructions are parsed and routed to the appropriate ROS topics as they are received. The instructions detected by the controller server typically originate from the mobile controller application, and may include commands to move the robot forward, backward, or to rotate the robot's drums (among other things).
+The ``ezrassor_controller_server`` listens for robot instructions on the local area network. Instructions are parsed and routed to the appropriate ROS topics as they are received. The instructions detected by the controller server typically originate from the mobile controller application, and may include commands to move the robot forward, backward, or to rotate the robot's drums (among other things).
 
 Inputs/Outputs
 --------------
