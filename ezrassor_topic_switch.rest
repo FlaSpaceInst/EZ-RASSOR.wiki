@@ -4,7 +4,7 @@ The ezrassor_topic_switch routes information from a dominant input topic to an o
 
 Inputs/Outputs
 --------------
-The topic switch monitors two input topics: a primary topic configured during launch, and a secondary topic configured during launch. These topics must publish the same type of data as each other, but that type can be anything supported by ROS. The topic switch can be toggled using the /secondary_override_toggle topic. Data is output to an output topic that is configured during launch.
+The topic switch monitors two input topics: a primary topic configured during launch, and a secondary topic configured during launch. These topics must publish the same type of data as each other, but that type can be anything supported by ROS. The topic switch can be toggled using the ``/secondary_override_toggle`` topic. Data is output to an output topic that is configured during launch.
 
 Launch Files
 ------------
@@ -29,7 +29,7 @@ Examples
 --------
 Launch a topic switch that listens to manual and autonomous wheel instructions, and then publishes dominant instructions to ``/wheel_instructions``:
 ::
-  roslaunch ezrassor_topic_switch \
+  roslaunch ezrassor_topic_switch topic_switch.launch \
       node_name:=wheel_switcher \
       primary_topic:=manual_wheel_instructions \
       secondary_topic:=autonomous_wheel_instructions \
@@ -37,5 +37,26 @@ Launch a topic switch that listens to manual and autonomous wheel instructions, 
       topic_type_module:="geometry_msgs.msg" \
       topic_type_class:=Twist
 
-Launch a topic switch that listens for ``Float32`` messages on ``/primary`` and ``/secondary``. Subscribe to ``/primary``, ``/secondary``, and ``/output``. Then, publish a bunch of data points to ``/primary``, ``/secondary``, and ``/secondary_toggle_switch`` to see what happens:
+Launch a topic switch that listens for ``Float32`` messages on ``/primary`` and ``/secondary``. Echo the ``/primary``, ``/secondary``, and ``/output`` topics. Then, publish a bunch of data points to ``/primary``, ``/secondary``, and ``/secondary_toggle_switch`` and observe the results (you'll need five terminals for this):
 ::
+  # Launch the topic switch in terminal one.
+  roslaunch ezrassor_topic_switch topic_switch.launch \
+      node_name:=example_switcher \
+      primary_topic:=primary \
+      secondary_topic:=secondary \
+      output_topic:=output \
+      topic_type_module:="std_msgs.msg" \
+      topic_type_class:=Float32
+
+  # Echo the /primary topic in terminal two.
+  rostopic echo /primary
+
+  # Echo the /secondary topic in terminal three.
+  rostopic echo /secondary
+
+  # Echo the /output topic in terminal four.
+  rostopic echo /output
+
+  # Publish several float data points to /primary and /secondary
+  # in terminal five. Only the X
+  rostopic pub 
