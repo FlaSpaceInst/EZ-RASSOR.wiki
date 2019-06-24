@@ -4,7 +4,15 @@ The ezrassor_topic_switch routes information from a dominant input topic to an o
 
 Inputs/Outputs
 --------------
-The topic switch monitors two input topics: a primary topic configured during launch, and a secondary topic configured during launch. These topics must publish the same type of data as each other, but that type can be anything supported by ROS. The topic switch can be toggled using the ``/secondary_override_toggle`` topic. Data is output to an output topic that is configured during launch.
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets.
+::
+  INPUTS
+  node <- primary topic configured at launch [configured at launch]
+  node <- secondary topic configured at launch [configured at launch]
+  node <- /secondary_override_toggle [std_msgs/Bool]
+
+  OUTPUTS
+  node -> output topic configured at launch [configured at launch]
 
 Launch Files
 ------------
