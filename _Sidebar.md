@@ -23,4 +23,4 @@
 * [[ezrassor_autonomous_control]]
 
 [[Extra Packages]] 
-* [[ezrassor_dashboard]]
+* [[ezrassor_launcher]]
