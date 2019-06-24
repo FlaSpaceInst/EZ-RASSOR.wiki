@@ -24,4 +24,3 @@
 
 [[Extra Packages]] 
 * [[ezrassor_dashboard]]
-* [[ezrc_hardware_control]] 
