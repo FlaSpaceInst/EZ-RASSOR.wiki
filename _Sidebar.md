@@ -1,5 +1,4 @@
 [[Home]]  
-[[Requirements]]  
 [[Architecture]]  
 [[Technologies]]  
 [[Blender Modeling Tips]]  
