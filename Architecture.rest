@@ -22,7 +22,7 @@ Our architecture splits the projects into several components, namely:
 
 Each of these components is fully independent, so (sometimes with a necessary touch of finagling) each component can operate on its own or with any combination of the other components, and each component can be dragged and dropped into other, unrelated projects to solve other developer's problems. For example, the ``ezrassor_topic_switch`` is configurable to listen to any two topics, and publish to any output topic. It is intentionally generalized, and all of our packages mirror this intention (to varying degrees).
 
-Our architecture is illustrated below. Each component is color-coded, and the arrows represent the flow of information through the system. Please see each individual package's wiki page to find details on actual inputs and outputs for every node in the system. Note that some names are slightly different in the diagram compared to in the code. The names will be updated in the code in the next version of this software. *The diagram represents the final goal structure of the software.*
+Our architecture is illustrated below. Each component is color-coded with arrows that represent the flow of information through the system. Please see each individual package's wiki page to find details on actual inputs and outputs for every node in the system. Note that some names are slightly different in the diagram compared to in the code. The names will be updated in the code in the next version of this software. *The diagram represents the final goal structure of the software.*
 
 .. image:: images/ARCHITECTURE_DIAGRAM.png
    :align: center
