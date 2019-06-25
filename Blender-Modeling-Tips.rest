@@ -19,16 +19,18 @@ Once the ``EZ-RASSOR.blend`` file is open within Blender, open up the ``Text Edi
    
 .. image:: images/blender_text_editor.png
 
-#### Export Format
-For modularity, export objects **one item at a time**. Also ensure that you export the files as .dae files since that format works well with Gazebo *and* displays the model with the proper colors. 
+Export Format
+~~~~~~~~~~~~~
+For modularity, export objects **one item at a time**. Also ensure that you export the files as ``.dae`` files since that format works well with Gazebo *and* displays the model with the proper colors. 
 
-To do this (from object mode) type "b" and drag the cursor down over the object. Once it is selected, select **File -> Collata (Default) (.dae)**. Under Export Settings, check the box for **Apply Modifiers** and **Selection Only**. Leave all other default values as they are. Then export the file to the EZ-RASSOR description directory as normal.  
-*At the time of this writing, you would place the file in packages/simulation/ezrassor_sim_description/meshes*  
+To do this (from object mode) type ``b`` and drag the cursor down over the object. Once it is selected, select ``File -> Collata (Default) (.dae)``. Under ``Export Settings``, check the boxes for ``Apply Modifiers`` and ``Selection Only``. Leave all other default values as they are. Finally export the file to the EZ-RASSOR description directory as normal. At the time of this writing, you would place the file in ``packages/simulation/ezrassor_sim_description/meshes``.  
 
-![Export Settings](images/blender_export_settings.png)  
+.. image:: images/blender_export_settings.png
 
-## Adding new models
-Adding new models to the robot is fairly straightforward. As before, the only thing to note is that objects should be exported while they are in (0, 0, 0) position. This will help significantly when configuring the robot in the .XACRO file. 
+Adding New Models
+-----------------
+Adding new models to the robot is fairly straightforward. As before, the only thing to note is that objects should be exported while they are in ``(0, 0, 0)`` position. This will help significantly when configuring the robot in the ``.xacro`` file. 
 
-## Important Notes
-- When configuring the colors for the model, DO NOT enable transparency on the materials. Gazbeo-7 could still render the objects but Gazebo-9 would not show the meshes at all when transparency was enabled. Therefore, just do not enable transparency.
+Final Notes
+-----------
+When configuring the colors for the model, **do not** enable transparency on the materials. Gazebo7 can render the objects but Gazebo9 will not show the meshes at all when transparency is enabled. Therefore, avoid enabling transparency.
