@@ -1,21 +1,18 @@
 ROS
 ---
-
-ROS is a set of tools and libraries that aims to make the development of robotics projects easier, more standardized, and more distributable. ROS provides an extensive messaging framework, build tools, a vast community, and other quality-of-life improvements. For more information on ROS, visit the `ROS Wiki`_.
+`ROS`_ is a set of tools and libraries that aims to make the development of robotics projects easier, more standardized, and more distributable. ROS provides an extensive messaging framework, build tools, a vast community, and other quality-of-life improvements.
 
 Viso2
 -----
 
 Gazebo
 ------
-
-Gazebo is a robotics simulator designed in C++ that is fully integrated with ROS via plugins. It is an open source project that has been in development since 2003 and it provides us with a playground to test and modify various aspects of our robot without risking actual hardware. For more information on Gazebo, visit their `website`_.
+`Gazebo`_ is robotics simulation software written in C++ that is fully integrated with ROS via plugins. It is an open source project that has been in development since 2003 and it provides us with a playground to test and modify various aspects of our robot without risking actual hardware.
 
 React Native
 ------------
+`React Native`_ is a JavaScript mobile platform that we use in our [[EZ-RASSOR Controller]] for Android and iOS. This framework is cross-platform: a single codebase can be deployed on both Android and iOS. This makes it an extremely valuable tool for rapid prototyping and rapid deployment of mobile applications.
 
-Blender
--------
-
-.. _`ROS Wiki`: http://wiki.ros.org/Documentation
-.. _`website`: http://gazebosim.org
+.. _`ROS`: http://wiki.ros.org/Documentation
+.. _`Gazebo`: http://gazebosim.org
+.. _`React Native`: https://facebook.github.io/react-native
