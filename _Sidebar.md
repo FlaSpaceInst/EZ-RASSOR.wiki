@@ -4,12 +4,8 @@
 [[Technologies]]  
 [[Blender Modeling Tips]]  
 
-Technologies  
-├ [[ROS 1]]  
-├ [[Viso2]]  
-├ [[Gazebo]]  
-├ [[React Native]]  
-└ [[Blender Modeling]]  
+Non-ROS Software  
+└ [[EZ-RASSOR Controller]]  
  
 Communication Packages  
 ├ [[ezrassor_controller_server]]  
