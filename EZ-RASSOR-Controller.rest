@@ -1,13 +1,16 @@
 Summary
 ------
-`React Native <https://facebook.github.io/react-native/>`_ is the mobile platform that we are using to control the EZ-RASSOR on Android or iOS. This was chosen because React Native is cross-platform, allowing us to easily send movement commands over HTTP methods to whichever ROS Master is operating the robot. 
+The EZ-RASSOR Controller controls the EZ-RASSOR (or the simulation). It can tell the robot to drive around, dig regolith, dump the drums, or execute autonomous routines. It's primarily written using JavaScript and React Native, and it works by sending HTTP POST requests to the [[ezrassor_controller_server]] running onboard the EZ-RASSOR.
 
 .. image:: images/ez-rassor-controller.jpg
 
 Installation
 ------------
-You can get the current build for our application by navigating to https://expo.io/@camilozano/ControllerApp and following the prompts to download the application. Once it is up and running, locate the Local IPv4 address of the machine that is running ROS Master. With this in hand, click on the search bar in the top left of the application and replace the IP address with the IP address for your machine, remembering to enter the port number at the end (typically 8080). At the end, you should end up with an IP address that looks something like ``192.168.0.214:8080``
+You can download the current build of this application `here`_. After installing the app, you must connect to the same LAN network that your EZ-RASSOR/simulation is running on. Next, open the app and `locate the EZ-RASSOR/simulation's IP address`_, click the search bar in the top left of the application and enter the IP address here, followed by a port number (typically ``8080`` unless you configured it differently). The contents of the box should look something like ``192.168.0.214:8080`` when you are finished, although your exact numbers will be different.
 
-Usage
------
-Using the application should be fairly easy. All of the controls that can be used are visible on the main screen. Please note that in our current version, multi-touch is not supported. Therefore, moving the robot and operating the drums will have to be two separate operations. We intend on removing this limitation in future versions but encountered a roadblock with React Native when we were began development. 
+Caveats
+-------
+The application currently does not support multi-touch. Therefore, moving the robot and operating the drums cannot occur at the same time (with the app) are necessarily two separate operations. We intend on removing this limitation in future versions.
+
+.. _`here`: https://expo.io/@camilozano/ControllerApp
+.. _`locate the EZ-RASSOR/simulation's IP address` : https://www.howtogeek.com/howto/17012/how-to-find-your-ip-address-in-ubuntu/
