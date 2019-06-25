@@ -17,7 +17,7 @@ Export Pose
 ~~~~~~~~~~~
 Once the ``EZ-RASSOR.blend`` file is open within Blender, open up the ``Text Editor`` window (bottom right) and take note of the values specified there. There's a reminder that the exports should be at ``(0, 0, 0)`` and you can also see the z values that you must set every object to if you want to view them in Blender at their relative heights to each other.   
    
-.. image:: images/blender_text_editor.png
+.. image:: images/BLENDER_TEXT_EDITOR.png
 
 Export Format
 ~~~~~~~~~~~~~
@@ -25,7 +25,7 @@ For modularity, export objects **one item at a time**. Also ensure that you expo
 
 To do this (from object mode) type ``b`` and drag the cursor down over the object. Once it is selected, select ``File -> Collata (Default) (.dae)``. Under ``Export Settings``, check the boxes for ``Apply Modifiers`` and ``Selection Only``. Leave all other default values as they are. Finally export the file to the EZ-RASSOR description directory as normal. At the time of this writing, you would place the file in ``packages/simulation/ezrassor_sim_description/meshes``.  
 
-.. image:: images/blender_export_settings.png
+.. image:: images/BLENDER_EXPORT_SETTINGS.png
 
 Adding New Models
 -----------------

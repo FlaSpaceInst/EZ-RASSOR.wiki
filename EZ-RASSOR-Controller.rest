@@ -2,7 +2,7 @@ Summary
 ------
 The EZ-RASSOR Controller controls the EZ-RASSOR (or the simulation). It can tell the robot to drive around, dig regolith, dump the drums, or execute autonomous routines. It's primarily written using JavaScript and React Native, and it works by sending HTTP POST requests to the [[ezrassor_controller_server]] running onboard the EZ-RASSOR.
 
-.. image:: images/ez-rassor-controller.jpg
+.. image:: images/EZRASSOR_CONTROLLER.jpg
 
 Installation
 ------------

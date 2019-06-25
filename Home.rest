@@ -1,4 +1,4 @@
-.. image:: images/ez-rassor-logo.png
+.. image:: images/EZRASSOR_LOGO.png
    :align: center
 
 **Welcome to the Wiki**
