@@ -1,0 +1,3 @@
+Description
+-----------
+The scope of this project involved developing manual and autonomous controls for a hardware robot that NASA would produce and also creating a simulation environment for us to test our controls on. With the goal being open source, we also planned on making a software platform that was easy to install and operate.
