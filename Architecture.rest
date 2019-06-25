@@ -26,7 +26,6 @@ Our architecture is illustrated below. Each component is color-coded, and the ar
 
 .. image:: images/ARCHITECTURE_DIAGRAM.png
    :align: center
-   :scale: 200
 
 Hardware Component
 ------------------
