@@ -1,4 +1,5 @@
-<img src="wiki/images/ez-rassor-logo.png" align=center></img><br/>
+.. image:: images/ez-rassor-logo.png
+   :align: center
 
 **Welcome to the Wiki!**   
 
