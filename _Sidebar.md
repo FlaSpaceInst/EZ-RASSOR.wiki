@@ -1,7 +1,8 @@
 [[Home]]  
 [[Requirements]]  
 [[Architecture]]  
-[[Technologies]]
+[[Technologies]]  
+[[Blender Modeling Tips]]  
 
 Technologies  
 ├ [[ROS 1]]  
