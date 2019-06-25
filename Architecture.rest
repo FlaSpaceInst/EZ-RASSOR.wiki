@@ -1,3 +1,12 @@
-Description
------------
-The scope of this project involved developing manual and autonomous controls for a hardware robot that NASA would produce and also creating a simulation environment for us to test our controls on. With the goal being open source, we also planned on making a software platform that was easy to install and operate.
+Goals
+-----
+This project's initial requirements are summarized below:
+
+- develop manual and autonomous controls for a rover (gamepad, mobile application, and autonomous loop)
+- create a simulation environment and simulated rover that can be manipulated by the same controls
+- build a graphical monitoring application that shows the robot's vitals and other crucial information in a user-friendly format
+- make an open-source software platform that enables iterative development for future teams
+- ensure that everything is easy to install and operate
+
+Overview
+--------
