@@ -29,12 +29,15 @@ Our architecture is illustrated below. Each component is color-coded, and the ar
 
 Hardware Component
 ------------------
+The hardware component of the EZ-RASSOR includes all nodes that control physical hardware, as well as all nodes that monitor physical hardware. Currently, these nodes are protected and restricted by NASA, but we are actively working to migrate them into this open-source project.
 
 Communication Component
 -----------------------
+The communication component of the EZ-RASSOR takes messages from controllers (whether mobile applications, gamepads, or autonomous controllers) and routes the messages to the simulation and/or hardware. The communication component is in charge of parsing signals from the mobile application, reading button presses on gamepads, and also toggling autonomy on and off based on commands from the user.
 
 Simulation Component
 --------------------
+The simulation component of the EZ-RASSOR runs and manages a simulated environment and simulated models of the EZ-RASSOR. It provides nodes that translate hardware messages into messages that the simulation software (Gazebo) can interpret. It also contains all model data and simulated world data, such as landscapes and physics parameters.
 
 User Interfaces Component
 -------------------------
