@@ -6,11 +6,11 @@ The EZ-RASSOR Controller controls the EZ-RASSOR (or the simulation). It can tell
 
 Installation
 ------------
-You can download the current build of this application `here`_. After installing the app, you must connect to the same LAN network that your EZ-RASSOR/simulation is running on. Next, open the app and `locate the EZ-RASSOR/simulation's IP address`_, click the search bar in the top left of the application and enter the IP address here, followed by a port number (typically ``8080`` unless you configured it differently). The contents of the box should look something like ``192.168.0.214:8080`` when you are finished, although your exact numbers will be different.
+You can download the current build of this application `here`_. After installing the app, you must connect to the same LAN network that your EZ-RASSOR/simulation is running on. Next, open the app and `locate the EZ-RASSOR/simulation's IP address`_. Click the search bar in the top left of the application and enter the IP address here, followed by a port number (typically ``8080`` unless you configured it differently). The contents of the box should look something like ``192.168.0.214:8080`` when you are finished, although your exact numbers will be different.
 
 Caveats
 -------
-The application currently does not support multi-touch. Therefore, moving the robot and operating the drums cannot occur at the same time (with the app) are necessarily two separate operations. We intend on removing this limitation in future versions.
+The application currently does not support multi-touch. Therefore, moving the robot and operating the drums cannot occur at the same time (with the app) and are necessarily two separate operations. We intend on removing this limitation in future versions.
 
 .. _`here`: https://expo.io/@camilozano/ControllerApp
 .. _`locate the EZ-RASSOR/simulation's IP address` : https://www.howtogeek.com/howto/17012/how-to-find-your-ip-address-in-ubuntu/
