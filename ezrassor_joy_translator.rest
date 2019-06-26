@@ -35,17 +35,17 @@ joy_translator.launch
 This launch file spins up a single joy translator node. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below:
 
 ``joystick``
-  The joystick number of the joystick that Joy listens to. This argument defaults to ``0`` and is optional.
+  The joystick number of the joystick that Joy listens to. Defaults to ``0``.
 ``wheel_instructions_topic``
-  The topic that wheel instructions are published to. This argument is required.
+  The topic that wheel instructions are published to.
 ``front_arm_instructions_topic``
-  The topic that front arm instructions are published to. This argument is required.
+  The topic that front arm instructions are published to.
 ``back_arm_instructions_topic``
-  The topic that back arm instructions are published to. This argument is required.
+  The topic that back arm instructions are published to.
 ``front_drum_instructions_topic``
-  The topic that front drum instructions are published to. This argument is required.
+  The topic that front drum instructions are published to.
 ``back_drum_instructions_topic``
-  The topic that back drum instructions are published to. This argument is required.
+  The topic that back drum instructions are published to.
 
 Examples
 --------
