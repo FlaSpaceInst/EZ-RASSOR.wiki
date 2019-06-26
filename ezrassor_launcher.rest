@@ -23,9 +23,9 @@ This launch file initializes the EZ-RASSOR communication system, including all n
 ``digsite_y_coord``
   In autonomous mode, the y coordinate of the target digsite. Defaults to ``default``.
 ``enable_cameras``
-  Toggle whether the camera feed is displayed or not. Defaults to ``default``.
+  Toggle whether the camera feed is displayed or not. If real odometry is not being used and obstacle avoidance is not required then the autonomous system does not require the camera feeds. In most circumstances, this should be set to true, but setting it to false can significantly reduce computational requirements. Defaults to ``default``.
 ``enable_real_odometry``
-  Enable real odometry over simulated odometry. Defaults to ``default``.
+  Enable real odometry over simulated odometry. This is useful for testing parts of the system not involving odometry directly or preventing errors in low-texture, simulated environments. Defaults to ``default``.
 
 configurable_simulation.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -59,15 +59,14 @@ This launch file initializes the EZ-RASSOR simulation. It loads the world, spawn
   Show verbose information in the terminal. Defaults to ``false``.
 ``show_gui``
   Toggle whether the GUI is displayed or not. Defaults to ``true``.
-
 ``recording``
   Toggle Gazebo state log recording. Defaults to ``false``.
 ``use_sim_time``
   Use Gazebo-published simulation time over the ROS topic ``/clock`` for ROS nodes. Defaults to ``true``.
 ``enable_cameras``
-  Toggle whether the camera feed is displayed or not. Defaults to ``default``.
+  Toggle whether the camera feed is displayed or not. If real odometry is not being used and obstacle avoidance is not required then the autonomous system does not require the camera feeds. In most circumstances, this should be set to true, but setting it to false can significantly reduce computational requirements. Defaults to ``default``.
 ``enable_real_odometry``
-  Enable real odometry over simulated odometry. Defaults to ``default``.
+  Enable real odometry over simulated odometry. This is useful for testing parts of the system not involving odometry directly or preventing errors in low-texture, simulated environments. Defaults to ``default``.
 
 battle_bots.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
