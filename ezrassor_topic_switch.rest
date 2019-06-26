@@ -4,7 +4,7 @@ The ``ezrassor_topic_switch`` routes information from a dominant input topic to 
 
 Inputs/Outputs
 --------------
-The following is a list of topic inputs and outputs, with each topic's type shown in brackets.
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
 
 .. parsed-literal::
   INPUTS
