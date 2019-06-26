@@ -5,11 +5,12 @@ The ``ezrassor_topic_switch`` routes information from a dominant input topic to 
 Inputs/Outputs
 --------------
 The following is a list of topic inputs and outputs, with each topic's type shown in brackets.
-::
+
+.. parsed-literal::
   INPUTS
   node <- primary topic configured at launch [configured at launch]
   node <- secondary topic configured at launch [configured at launch]
-  node <- /secondary_override_toggle [std_msgs/Bool]
+  node <- /secondary_override_toggle [`std_msgs/Bool`_]
 
   OUTPUTS
   node -> output topic configured at launch [configured at launch]
@@ -21,17 +22,17 @@ topic_switch.launch
 This launch file spins up a single topic switch node. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below:
 
 ``node_name``
-  The topic switch's name. It must be unique in the switch's namespace.
+  The topic switch's name. It must be unique in the switch's namespace. This argument is required.
 ``primary_topic``
-  The primary input topic that the switch listens to. This topic is initially the dominant topic.
+  The primary input topic that the switch listens to. This topic is initially the dominant topic. This argument is required.
 ``secondary_topic``
-  The secondary input topic that the switch listens to. This topic is initially the recessive topic.
+  The secondary input topic that the switch listens to. This topic is initially the recessive topic. This argument is required.
 ``output_topic``
-  The topic that the switch outputs all routed information to.
+  The topic that the switch outputs all routed information to. This argument is required.
 ``topic_type_module``
-  The name of the Python message module that the primary and secondary topics handle. Examples include ``std_msgs.msg`` and ``geometry_msgs.msg``. Custom modules are also supported.
+  The name of the Python message module that the primary and secondary topics handle. Examples include ``std_msgs.msg`` and ``geometry_msgs.msg``. Custom modules are also supported. This argument is required.
 ``topic_type_class``
-  The name of the message class that the primary and secondary topics handle. Examples include ``Int8`` and ``Twist``. Custom classes are also supported.
+  The name of the message class that the primary and secondary topics handle. Examples include ``Int8`` and ``Twist``. Custom classes are also supported. This argument is required.
 
 Examples
 --------
@@ -83,3 +84,5 @@ Launch a topic switch that listens for ``Float32`` messages on ``/primary`` and 
   rostopic pub /primary std_msgs/Float32 "data: 77.77" -1 &
   rostopic pub /secondary std_msgs/Float32 "data: 19.69" -1 &
   rostopic pub /secondary std_msgs/Float32 "data: 19.63" -1 &
+
+.. _`std_msgs/Bool`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
