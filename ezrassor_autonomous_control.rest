@@ -121,3 +121,7 @@ This launch file launches all of the necessary components of the autonomy suite.
 ``enable_cameras``
     Whether or not the camera displays are enabled and the stereo image processing is being calculated. If real odometry is not being used and obstacle avoidance is not required then the autonomous system does not require processing and display of camera feeds. In most circumstances, this should be set to true, but setting it to false can significantly reduce computational requirements. 
     Default: true
+
+Examples
+--------
+WIP
