@@ -6,7 +6,7 @@ The data conversion performed in this package is especially necessary to apply a
 
 Inputs/Outputs
 --------------
-The following is a list of topic inputs and outputs, with each topic's type shown in brackets.
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
 
 .. parsed-literal::
   INPUTS
