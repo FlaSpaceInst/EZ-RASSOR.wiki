@@ -45,15 +45,15 @@ This launch file spins up a single controller server node. This node is configur
 ``port``
   The port that the server listens on. This argument is optional and it defaults to ``8080``.
 ``wheel_instructions_topic``
-  The topic that wheel instructions are published to.
+  The topic that wheel instructions are published to. This argument is required.
 ``front_arm_instructions_topic``
-  The topic that front arm instructions are published to.
+  The topic that front arm instructions are published to. This argument is required.
 ``back_arm_instructions_topic``
-  The topic that back arm instructions are published to.
+  The topic that back arm instructions are published to. This argument is required.
 ``front_drum_instructions_topic``
-  The topic that front drum instructions are published to.
+  The topic that front drum instructions are published to. This argument is required.
 ``back_drum_instructions_topic``
-  The topic that back drum instructions are published to.
+  The topic that back drum instructions are published to. This argument is required.
 
 Examples
 --------
