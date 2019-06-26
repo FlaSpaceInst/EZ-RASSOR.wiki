@@ -39,37 +39,19 @@ The following is a list of topic inputs and outputs, with each topic's type show
   node -> /status [`std_msgs/String`_]
   node -> /secondary_override_toggle [`std_msgs/Bool`_]
 
-.. _`nav_msgs/Odometry`: http://docs.ros.org/melodic/api/nav_msgs/html/msg/Odometry.html
-.. _`sensor_msgs/Imu`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Imu.html
-.. _`sensor_msgs/JointState`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/JointState.html
-.. _`std_msgs/Int8`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Int8.html
-.. _`geometry_msgs/Twist`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Twist.html
-.. _`std_msgs/Float32`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Float32.html
-.. _`std_msgs/String`: http://docs.ros.org/melodic/api/std_msgs/html/msg/String.html
-.. _`std_msgs/Bool`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
-
-
+Note that the current version of the software is set up to work with Gazebo reading from several topics that are published by the simulation. In order for the package to work on a physical robot, the subscriber callbacks which are assigned in ``ai_objects.py`` should be altered to match the specific hardware being used. Future development on this package will work to make this process automated by querying certain topic names in the launch file.
 
 distance_map
 ~~~~~~~~~~~~
-``disparity``
-    Type: `DisparityImage <http://docs.ros.org/jade/api/stereo_msgs/html/msg/DisparityImage.html>`_
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
 
-Notes
-~~~~~
-The current version of the software is set up to work with Gazebo reading from several topics that are published by the simulation. In order for the package to work on a physical robot, the subscriber callbacks which are assigned in ai_objects.py should be altered to match the specific hardware being used. Future development on this package will work to make this process automated by querying certain topic names in the launch file.
-
-Outputs
--------
-
-
-distance_map
-~~~~~~~~~~~~
-``obstacle_detect``
-    Type: `Int8 <http://docs.ros.org/indigo/api/std_msgs/html/msg/Int8.html>`_
-
-``scan``
-    Type: `LaserScan <http://docs.ros.org/melodic/api/sensor_msgs/html/msg/LaserScan.html>`_
+.. parsed-literal::
+  INPUTS  
+  node <- /disparity [`stereo_msgs/DisparityImage`_]
+  
+  OUTPUTS
+  node -> /obstacle_detect [`std_msgs/Int8`_]
+  node -> /scan [`sensor_msgs/LaserScan`_]
 
 Launch Files
 ------------
@@ -117,3 +99,13 @@ This launch file launches all of the necessary components of the autonomy suite.
     Default: true
 
 .. _`Zed Mini`: https://www.stereolabs.com/zed-mini/
+.. _`nav_msgs/Odometry`: http://docs.ros.org/melodic/api/nav_msgs/html/msg/Odometry.html
+.. _`sensor_msgs/Imu`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Imu.html
+.. _`sensor_msgs/JointState`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/JointState.html
+.. _`std_msgs/Int8`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Int8.html
+.. _`geometry_msgs/Twist`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Twist.html
+.. _`std_msgs/Float32`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Float32.html
+.. _`std_msgs/String`: http://docs.ros.org/melodic/api/std_msgs/html/msg/String.html
+.. _`std_msgs/Bool`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
+.. _`stereo_msgs/DisparityImage`: http://docs.ros.org/melodic/api/stereo_msgs/html/msg/DisparityImage.html
+.. _`LaserScan`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/LaserScan.html
