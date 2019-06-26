@@ -21,7 +21,7 @@ The controller server listens on a port for HTTP JSON requests that contain inst
 
 *The domain of each field is shown in brackets. All of these fields are optional (partial instructions are valid).*
 
-The following is a list of inputs and outputs, with each input/output's type shown in brackets.
+The following is a list of inputs and outputs, with each input/output's type shown in brackets:
 
 .. parsed-literal::
   INPUTS
