@@ -25,6 +25,7 @@ The package will also output a variety of strings providing information about th
     This launch file launches all of the necessary components of the autonomy suite. It contains arguments that allow for different components of the system to be toggled on and off, as well as, allowing for the names of each of the movement topics to be set. All possible inputs are listed below:
 
 ``wheel_instructions_topic``
+
     The wheel instructions topic name. This argument is required.
 ``front_arm_instructions_topic``
     The front arm instructions topic name. This argument is required.
