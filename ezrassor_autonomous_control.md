@@ -21,7 +21,31 @@ The package will also output a variety of strings providing information about th
 ## tf_camera_broadcaster
 
 # Launch Files
-* autonomy.launch
-    This launch file launches all of the necessary components
-* disparity.launch
-    This launch file
+* autonomous_control.launch
+    This launch file launches all of the necessary components of the autonomy suite. It contains arguments that allow for different components of the system to be toggled on and off, as well as, allowing for the names of each of the movement topics to be set. All possible inputs are listed below:
+
+``wheel_instructions_topic``
+    The wheel instructions topic name. This argument is required.
+``front_arm_instructions_topic``
+    The front arm instructions topic name. This argument is required.
+``back_arm_instructions_topic``
+    The back arm instructions topic name. This argument is required.
+``front_drum_instructions_topic``
+    The front drum instructions topic name. This argument is required.
+``back_drum_instructions_topic``
+    The back drum instructions topic name. This argument is required.
+``digsite_x_cord``
+    The target x coordinate for the initial dig site. Default: 10
+``digsite_y_cord``
+    The target y coordinate for the initial dig site. Default: 10
+``max_linear_velocity``
+    The max linear velocity of the system. This should not be changed in most circumstances. Default: 1
+``max_angular_velocity``
+    The max angular velocity of the system. This should not be changed in most circumstances. Default: 1
+``enable_real_odometry``
+    Whether or not the odometry being used is real or if the information is gathered directly from the simulation. This is useful for testing parts of the system not involving odometry directly or avoiding errors for low texture sim environments. Default: false
+``enable_cameras``
+    Whether or not the camera displays are enabled and the stereo image processing is being calculated. If real odometry is not being used and obstacle avoidance is not required then the autonomous system does not require processing and display of camera feeds. In most circumstances, this should be set to true, but setting it to false can significantly reduce computational requirements. Default: true
+
+
+
