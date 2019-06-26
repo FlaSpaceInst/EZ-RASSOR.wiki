@@ -1,7 +1,7 @@
-Summary
+#Summary
 The ezrassor_autonomous_control packages utilizes the stereo camera and inertial measurement unit (IMU) to navigate, avoid obstacles, and mine regolith on extraterrestrial surfaces. The package is lightweight so that it can run on weaker hardware at a decent frame rate. The package utilizes visual odometry for self localization and navigation and is designed to work with the [Zed Mini](https://www.stereolabs.com/zed-mini/). The [Zed Mini](https://www.stereolabs.com/zed-mini/) provides all computation for stereo odometry and point cloud generation so in this case the system can simply subscribe to all of the topics produced by the camera. In the event that another camera is being used that does not provide the stereo odometry, the [viso2_ros](http://wiki.ros.org/viso2_ros) package or something similar will be necessary to produce the proper output.
 
-Inputs
+#Inputs
 * [Disparity Image](http://docs.ros.org/api/stereo_msgs/html/msg/DisparityImage.html)
 * [IMU](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Imu.html)
 * [Joint State](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/JointState.html)
