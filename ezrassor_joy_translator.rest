@@ -5,17 +5,18 @@ Summary
 Inputs/Outputs
 --------------
 The following is a list of topic inputs and outputs, with each topic's type shown in brackets.
-::
+
+.. parsed-literal::
   INPUTS
-  node <- /joy [sensor_msgs/Joy]
+  node <- /joy [`sensor_msgs/Joy`_]
 
   OUTPUTS
-  node -> /autonomous_toggles [std_msgs/Int8]
-  node -> wheel instructions topic configured at launch [geometry_msgs/Twist]
-  node -> front arm instructions topic configured at launch [std_msgs/Float32]
-  node -> back arm instructions topic configured at launch [std_msgs/Float32]
-  node -> front drum instructions topic configured at launch [std_msgs/Float32]
-  node -> back drum instructions topic configured at launch [std_msgs/Float32]
+  node -> /autonomous_toggles [`std_msgs/Int8`_]
+  node -> wheel instructions topic configured at launch [`geometry_msgs/Twist`_]
+  node -> front arm instructions topic configured at launch [`std_msgs/Float32`_]
+  node -> back arm instructions topic configured at launch [`std_msgs/Float32`_]
+  node -> front drum instructions topic configured at launch [`std_msgs/Float32`_]
+  node -> back drum instructions topic configured at launch [`std_msgs/Float32`_]
 
 Scripts
 -------
@@ -34,17 +35,17 @@ joy_translator.launch
 This launch file spins up a single joy translator node. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below:
 
 ``joystick``
-  The joystick number of the joystick that Joy listens to. Defaults to ``0``.
+  The joystick number of the joystick that Joy listens to. This argument defaults to ``0`` and is optional.
 ``wheel_instructions_topic``
-  The topic that wheel instructions are published to.
+  The topic that wheel instructions are published to. This argument is required.
 ``front_arm_instructions_topic``
-  The topic that front arm instructions are published to.
+  The topic that front arm instructions are published to. This argument is required.
 ``back_arm_instructions_topic``
-  The topic that back arm instructions are published to.
+  The topic that back arm instructions are published to. This argument is required.
 ``front_drum_instructions_topic``
-  The topic that front drum instructions are published to.
+  The topic that front drum instructions are published to. This argument is required.
 ``back_drum_instructions_topic``
-  The topic that back drum instructions are published to.
+  The topic that back drum instructions are published to. This argument is required.
 
 Examples
 --------
@@ -68,3 +69,7 @@ Launch a joy translator that listens to joystick ``/dev/input/js1`` and publishe
       back_drum_instructions_topic:=manual_back_drum_instructions
 
 .. _`Joy`: http://wiki.ros.org/joy
+.. _`sensor_msgs/Joy`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Joy.html
+.. _`std_msgs/Int8`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Int8.html
+.. _`geometry_msgs/Twist`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Twist.html
+.. _`std_msgs/Float32`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Float32.html
