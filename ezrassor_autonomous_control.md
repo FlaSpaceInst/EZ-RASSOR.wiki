@@ -43,7 +43,7 @@ Type: [DisparityImage](http://docs.ros.org/jade/api/stereo_msgs/html/msg/Dispari
 Callback: callback
 
 ## Notes
-The current version of the software is set up to work with Gazebo reading from several topics that are published by the simulation. In order for the package to work on a physical robot, the subscriber callbacks which are assigned in ai_objects.py should be altered to match the specific hardware being used. Future development on this package will work to make this process automated by querying certain topic names in the launch file._
+The current version of the software is set up to work with Gazebo reading from several topics that are published by the simulation. In order for the package to work on a physical robot, the subscriber callbacks which are assigned in ai_objects.py should be altered to match the specific hardware being used. Future development on this package will work to make this process automated by querying certain topic names in the launch file.
 
 # Outputs
 ## autonomous_control
