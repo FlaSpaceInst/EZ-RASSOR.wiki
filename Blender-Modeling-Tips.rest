@@ -1,11 +1,14 @@
-Relevant Files and Directories
-------------------------------
-``EZ_RASSOR.blend``
+Relevant Files
+--------------
+``EZRASSOR.blend``
   This file is the "project" file for all of the Blender objects that were assembled. Open this to begin Blender development.
-``/objects``
-  A staging folder for importing .obj files, (optional).
-``/meshes``
-  A destination folder for exporting items from Blender, (optional).
+``move_meshes.sh``
+  This script moves new meshes into to the correct package (``ezrassor_sim_description/meshes``). This package expects your meshes to have the following names:
+
+  - base_unit.dae
+  - drum_arm.dae
+  - drum.dae
+  - wheel.dae
 
 Improving Existing Models
 -------------------------
