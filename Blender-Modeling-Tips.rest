@@ -18,7 +18,7 @@ When you work with the ``.blend`` file to modify the existing pieces of the EZ-R
 
 Export Pose
 ~~~~~~~~~~~
-Once the ``EZ-RASSOR.blend`` file is open within Blender, open up the ``Text Editor`` window (bottom right) and take note of the values specified there. There's a reminder that the exports should be at ``(0, 0, 0)`` and you can also see the z values that you must set every object to if you want to view them in Blender at their relative heights to each other.   
+Once the ``EZRASSOR.blend`` file is open within Blender, open up the ``Text Editor`` window (bottom right) and take note of the values specified there. There's a reminder that the exports should be at ``(0, 0, 0)`` and you can also see the z values that you must set every object to if you want to view them in Blender at their relative heights to each other.   
    
 .. image:: images/BLENDER_TEXT_EDITOR.png
 
