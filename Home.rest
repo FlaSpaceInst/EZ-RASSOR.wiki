@@ -5,7 +5,7 @@
 
 This wiki aims to codify all of the high-level details of the EZ-RASSOR in a digestible format. To the right side is a sidebar with links to pages for each package we've written for this project, as well as a page explaining the overall architecture, and a few other miscellaneous goodies.   
    
-This software is still under active development at the University of Central Florida. If you would like to contribute to this software, take a look at our `contributing guidelines`_. Please feel free to reach out to us through `Github issues`_ or by sending an email to ``ez.rassor@gmail.com``. *Note that certain features and issues are reserved for only UCF senior design teams.*
+This software is still under active development at the University of Central Florida. If you would like to contribute to this software, take a look at our `contributing guidelines`_. Please feel free to reach out to us through `Github issues`_ or by sending an email to ``ez.rassor@gmail.com``. *Note that certain features and issues are reserved for UCF senior design teams only.*
 
 See you on the Moon!
 
