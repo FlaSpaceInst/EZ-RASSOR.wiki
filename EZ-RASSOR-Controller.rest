@@ -1,9 +1,20 @@
 Summary
 ------
-The EZ-RASSOR Controller controls the EZ-RASSOR (or the simulation). It can tell the robot to drive around, dig regolith, dump the drums, or execute autonomous routines. It's primarily written using JavaScript and React Native, and it works by sending HTTP POST requests to the [[ezrassor_controller_server]] running onboard the EZ-RASSOR.
+The EZ-RASSOR Controller is mobile application developed for iOS and Android using `React-Native`_. With the mobile app, users can operate the manual and autonomous controls for the EZ-RASSOR based on its ROS MASTER IP Address. This means that it can operate either the real or simulated hardware. 
 
 .. image:: images/EZRASSOR_CONTROLLER.jpg
    :align: center
+
+Technologies Used
+-----------------
+`NPM`_
+    NPM is the package manager used to develop the EZ-RASSOR controller. With NPM, the EZ-RASSOR controller is able to use the React-Native and the Expo package.
+
+`React-Native`_
+    React-Native is a JavaScript framework to write mobile applications that target both iOS and Android. Through this framework, we can define components to specify the look and behavior of the various application screens. 
+
+`Expo CLI`_
+    The Expo NPM package includes a command-line interface which builds the React-Native application and hosts the application to a specific port on the developer's machine. From there, any user who has the `Expo client`_ installed can download and run the hosted version of the application. This functionality is important for live testing and debugging. Additionally, Expo produces an Android APK from the application build which is used to deploy the application to the Android App store. 
 
 Installation
 ------------
@@ -13,5 +24,9 @@ Caveats
 -------
 The application currently does not support multi-touch. Therefore, moving the robot and operating the drums cannot occur at the same time (with the app) and are necessarily two separate operations. We intend on removing this limitation in future versions.
 
+.. _`NPM`: https://www.npmjs.com/
+.. _`Expo CLI`: https://docs.expo.io/versions/latest/workflow/expo-cli/#__next
+.. _`Expo client`: https://expo.io/tools#client
+.. _`React-Native`: https://facebook.github.io/react-native/
 .. _`here`: https://expo.io/@camilozano/ControllerApp
 .. _`locate the EZ-RASSOR/simulation's IP address` : https://www.howtogeek.com/howto/17012/how-to-find-your-ip-address-in-ubuntu/
