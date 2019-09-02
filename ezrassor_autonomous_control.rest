@@ -8,11 +8,11 @@ autonomous_control
 ~~~~~~~~~~~~~~~~~~
 This node functions as the central control hub of the autonomous system and performs the majority of the publishing. In order to add autonomous functionality, new functions should be created in ``auto_functions.py``, ``utility_functions.py``, or ``nav_functions.py`` and then would be called inside ``autonomous_control.py``. ``ai_objects.py`` contains two classes which encapsulate the publishers and state variables relevant to the autonomous system. If new environmental variables or publishing is required this file is where those changes should be made.
 
-distance_map
-~~~~~~~~~~~~
+depth_estimator
+~~~~~~~~~~~~~~~
 This node performs the obstacle detection and laser scan functionality for the autonomous system. The node subscribes to the disparity image and performs a custom mock laser scan using the information available in this image. It publishes this laser scan data and a warning flag if an obstacle is detected.
 
-tf_camera_broadcaster
+transform_broadcaster
 ~~~~~~~~~~~~~~~~~~~~~
 This node simply broadcasts the transform from the baselink of the robot to the position of the left camera. This allows for more accurate pose calculations when visual odometry is running. 
 
@@ -36,13 +36,12 @@ The following is a list of topic inputs and outputs, with each topic's type show
   node -> back arm instructions topic configured at launch [`std_msgs/Float32`_]
   node -> front drum instructions topic configured at launch [`std_msgs/Float32`_]
   node -> back drum instructions topic configured at launch [`std_msgs/Float32`_]
-  node -> /status [`std_msgs/String`_]
   node -> /secondary_override_toggle [`std_msgs/Bool`_]
 
 Note that the current version of the software is set up to work with Gazebo reading from several topics that are published by the simulation. In order for the package to work on a physical robot, the subscriber callbacks which are assigned in ``ai_objects.py`` should be altered to match the specific hardware being used. Future development on this package will work to make this process automated by querying certain topic names in the launch file.
 
-distance_map
-~~~~~~~~~~~~
+depth_estimator
+~~~~~~~~~~~~~~~
 The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
 
 .. parsed-literal::
