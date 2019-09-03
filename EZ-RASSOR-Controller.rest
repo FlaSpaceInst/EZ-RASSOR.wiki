@@ -1,5 +1,5 @@
 Summary
-------
+--------
 The EZ-RASSOR Controller is mobile application developed for iOS and Android using `React-Native`_. With the mobile app, users can operate the manual and autonomous controls for the EZ-RASSOR based on its ROS MASTER IP Address. This means that it can operate either the real or simulated hardware. 
 
 .. image:: images/EZRASSOR_CONTROLLER.jpg
@@ -19,6 +19,23 @@ Technologies Used
 Installation
 ------------
 You can download the current build of this application `here`_. After installing the app, you must connect to the same LAN network that your EZ-RASSOR/simulation is running on. Next, open the app and `locate the EZ-RASSOR/simulation's IP address`_. Click the search bar in the top left of the application and enter the IP address here, followed by a port number (typically ``8080`` unless you configured it differently). The contents of the box should look something like ``192.168.0.214:8080`` when you are finished, although your exact numbers will be different.
+
+Building an APK
+---------------
+Expo makes it easy to just make an APK of the controller. It does this by building a signed version of the app on their build servers that you can then download. To do this, go into the controller project and run the following command:
+:: 
+
+  expo build:android -t app-bundle
+
+Note: The app-bundle argument at the end is needed to produce an optimized version of the application for deployment to Google Play. This optimization is specifically for application assets, namely the images being used.
+
+The first time you run this, you will be prompted for an Expo account. Use the existing Expo account for ez.rassor@gmail.com (Note: You will need the ez.rassor@gmail.com password to perform this action [AKA contact an admin]).
+
+After that is done, just login to expo.io/builds to find the latest version of the application that was just built and download it. This will give you the signed APK that will be sent to Google Play for approval.
+
+Once you have this new signed version of the APK, you can submit it to the Google Play console for review and subsequent publishing.
+
+Additional Note: When uploading the APK to the Google Play store, you will notice that certain permissions like Camera permssion are required for the application. This is not because of any code inside of the application, but because the APK comes bundled with the Expo CLI which `does` require those permissions.
 
 Caveats
 -------
