@@ -5,7 +5,8 @@
 
 Non-ROS Software  
 └ [[EZ-RASSOR Controller]]  
- 
+└ [[Privacy Policy]]  
+
 Communication Packages  
 ├ [[ezrassor_controller_server]]  
 ├ [[ezrassor_joy_translator]]  
