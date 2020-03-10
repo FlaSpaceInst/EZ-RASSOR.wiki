@@ -5,6 +5,26 @@ The EZ-RASSOR Controller is mobile application developed for iOS and Android usi
 .. image:: images/EZRASSOR_CONTROLLER.jpg
    :align: center
 
+Installation (Easy)
+------------
+From an Android device, download the application through the `Google Play Store`_. Open the app once it is complete and follow the usage steps below.
+
+Installation (Development)
+------------
+The latest development version of the app is hosted on Expo and can be downloaded for either Android or iOS `here`_. 
+
+Usage
+------------
+* Network Connection
+After installing the app, you must connect to the same LAN network that your EZ-RASSOR/simulation is running on. Next, open the app and `locate the EZ-RASSOR/simulation's IP address`_. Click the search bar in the top left of the application and enter the IP address here, followed by a port number (typically ``8080`` unless you configured it differently). The contents of the box should look something like ``192.168.0.214:8080`` when you are finished, although your exact numbers will be different.
+
+* Operation
+After you close the network connection screen, the app should connect directly with the EZ-RASSOR. Since there is not currently a success prompt, you will need to attempt to move the robot to verify that the connection succeeded. After that, you can control the wheels, arms, and drums of the EZ-RASSOR based on your touch gestures to the corresponding icon. 
+
+Caveats
+-------
+The application currently does not support multi-touch. Therefore, moving the robot and operating the drums cannot occur at the same time (with the app) and are necessarily two separate operations. We intend on removing this limitation in future versions.
+
 Technologies Used
 -----------------
 `NPM`_
@@ -16,11 +36,7 @@ Technologies Used
 `Expo CLI`_
     The Expo NPM package includes a command-line interface which builds the React-Native application and hosts the application to a specific port on the developer's machine. From there, any user who has the `Expo client`_ installed can download and run the hosted version of the application. This functionality is important for live testing and debugging. Additionally, Expo produces an Android APK from the application build which is used to deploy the application to the Android App store. 
 
-Installation
-------------
-You can download the current build of this application `here`_. After installing the app, you must connect to the same LAN network that your EZ-RASSOR/simulation is running on. Next, open the app and `locate the EZ-RASSOR/simulation's IP address`_. Click the search bar in the top left of the application and enter the IP address here, followed by a port number (typically ``8080`` unless you configured it differently). The contents of the box should look something like ``192.168.0.214:8080`` when you are finished, although your exact numbers will be different.
-
-Building an APK
+Building an APK (Development Note)
 ---------------
 Expo makes it easy to just make an APK of the controller. It does this by building a signed version of the app on their build servers that you can then download. To do this, go into the controller project and run the following command:
 :: 
@@ -37,13 +53,10 @@ Once you have this new signed version of the APK, you can submit it to the Googl
 
 Additional Note: When uploading the APK to the Google Play store, you will notice that certain permissions like Camera permssion are required for the application. This is not because of any code inside of the application, but because the APK comes bundled with the Expo CLI which `does` require those permissions.
 
-Caveats
--------
-The application currently does not support multi-touch. Therefore, moving the robot and operating the drums cannot occur at the same time (with the app) and are necessarily two separate operations. We intend on removing this limitation in future versions.
-
 .. _`NPM`: https://www.npmjs.com/
 .. _`Expo CLI`: https://docs.expo.io/versions/latest/workflow/expo-cli/#__next
 .. _`Expo client`: https://expo.io/tools#client
 .. _`React-Native`: https://facebook.github.io/react-native/
-.. _`here`: https://expo.io/@camilozano/ControllerApp
+.. _`Google Play Store`: https://play.google.com/store/apps/details?id=com.FlaSpaceInst.EZRASSORController
+.. _`here`: https://expo.io/@ez-rassor/EZRASSORController
 .. _`locate the EZ-RASSOR/simulation's IP address` : https://www.howtogeek.com/howto/17012/how-to-find-your-ip-address-in-ubuntu/
