@@ -29,7 +29,7 @@ This launch file initializes the EZ-RASSOR communication system, including all n
 ``enable_real_odometry``
   Enable real odometry over simulated odometry. This is useful for testing parts of the system not involving odometry directly or preventing errors in low-texture, simulated environments. Defaults to ``default``.
 ``enable_park_ranger``
-  Enable Park Ranger (matching the surroundings of the robot to a global Digital Elevation Model) for absolute localization. Currently, Park Ranger is inaccurate, so enabling it will not actually affect the movement of the robot; instead, Park Ranger's estimate will be published to a topic. Defaults to ``false``.
+  Enable Park Ranger (matching the surroundings of the robot to an overhead map) for absolute localization. Currently, Park Ranger is inaccurate, so enabling it will not actually affect the movement of the robot; instead, Park Ranger's estimate will be published to a topic. Defaults to ``false``.
 ``world``
   The world filename that the simulation loads. Defaults to ``base``.
 
@@ -69,10 +69,10 @@ This launch file initializes the EZ-RASSOR simulation. It loads the world, spawn
   Toggle Gazebo state log recording. Defaults to ``false``.
 ``use_sim_time``
   Use Gazebo-published simulation time over the ROS topic ``/clock`` for ROS nodes. Defaults to ``true``.
-``enable_cameras``
-  Toggle whether the camera feed is displayed or not. If real odometry is not being used and obstacle avoidance is not required then the autonomous system does not require the camera feeds. In most circumstances, this should be set to true, but setting it to false can significantly reduce computational requirements. Defaults to ``default``.
 ``enable_real_odometry``
   Enable real odometry over simulated odometry. This is useful for testing parts of the system not involving odometry directly or preventing errors in low-texture, simulated environments. Defaults to ``default``.
+``enable_park_ranger``
+  Enable Park Ranger (matching the surroundings of the robot to an overhead map) for absolute localization. Currently, Park Ranger is inaccurate, so enabling it will not actually affect the movement of the robot; instead, Park Ranger's estimate will be published to a topic. Defaults to ``false``.
 
 battle_bots.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
