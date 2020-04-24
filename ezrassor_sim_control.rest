@@ -4,7 +4,7 @@ The ``ezrassor_sim_control`` package controls the movement of the arms, drums, a
 
 For the arms and drums, this package subscribes to instruction topics and converts those values into data that can be sent directly to the EZ-RASSOR's joint controllers, based on joint mappings in the ``default_position_controllers.yaml`` file.
 
-The diff_drive_controller_ package is used to control the wheels via Twist messages.
+The `diff_drive_controller`_ package is used to control the wheels via Twist messages. This package also publishes wheel odometry automatically as it receives Twist messages.
 
 Inputs/Outputs
 --------------
@@ -21,12 +21,10 @@ The following is a list of topic inputs and outputs, with each topic's type show
   OUTPUTS
   node -> /arm_front_velocity_controller/command [`std_msgs/Float64`_]
   node -> /arm_back_velocity_controller/command [`std_msgs/Float64`_]
+  node -> /diff_drive_controller/cmd_vel [`geometry_msgs/Twist`_]
+  node -> /diff_drive_controller/odom [`nav_msgs/Odometry`_]
   node -> /drum_front_velocity_controller/command [`std_msgs/Float64`_]
   node -> /drum_back_velocity_controller/command [`std_msgs/Float64`_]
-  node -> /left_wheel_front_velocity_controller/command [`std_msgs/Float64`_]
-  node -> /left_wheel_back_velocity_controller/command [`std_msgs/Float64`_]
-  node -> /right_wheel_front_velocity_controller/command [`std_msgs/Float64`_]
-  node -> /right_wheel_back_velocity_controller/command [`std_msgs/Float64`_]
 
 Launch Files
 ------------
@@ -34,7 +32,8 @@ model_controls.launch
 ~~~~~~~~~~~~~~~~~~~~~ 
 This launch file spawns the EZ-RASSOR joint controllers so that they can receive data. It also starts the Python nodes that translate data for the arms, wheels, and drums.  
 
-.. _diff_drive_controller: http://wiki.ros.org/diff_drive_controller
+.. _`diff_drive_controller`: http://wiki.ros.org/diff_drive_controller
 .. _`geometry_msgs/Twist`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Twist.html
 .. _`std_msgs/Float32`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Float32.html
 .. _`std_msgs/Float64`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Float64.html
+.. _`nav_msgs/Odometry`: http://docs.ros.org/melodic/api/nav_msgs/html/msg/Odometry.html
