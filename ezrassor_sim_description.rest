@@ -1,6 +1,6 @@
 Summary
 -------
-The ``ezrassor_sim_control`` package defines the actual look of the EZ-RASSOR model inside of the simulation environment. The URDF format in conjunction with Xacro is used to define the properties of the EZ-RASSOR model, and ROS has built-in support for these formats. This package also defines the scale and pose of the robot model with its various parts. 
+The ``ezrassor_sim_description`` package defines the actual look of the EZ-RASSOR model inside of the simulation environment. The URDF format in conjunction with Xacro is used to define the properties of the EZ-RASSOR model, and ROS has built-in support for these formats. This package also defines the scale and pose of the robot model with its various parts. 
 
 Inputs/Outputs
 --------------
