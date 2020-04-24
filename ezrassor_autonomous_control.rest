@@ -1,6 +1,6 @@
 Summary
 -------
-The ``ezrassor_autonomous_control`` package utilizes the stereo camera and inertial measurement unit (IMU) on board the EZ-RASSOR to navigate, avoid obstacles, and mine regolith. This package also employs visual odometry for self-localization and navigation and is designed to eventually work with the `Zed Mini`_. The nodes in this package also enable the robot to perform autonomous routines, like auto-dig and auto-dump, and generate disparity maps.
+The ``ezrassor_autonomous_control`` package utilizes the depth camera and inertial measurement unit (IMU) on board the EZ-RASSOR to navigate, avoid obstacles, and mine regolith. Odometry is performed via a combination of wheel odometry, IMU odometry, and visual odometry using an extended Kalman filter. The nodes in this package also enable the robot to perform autonomous routines, like auto-dig and auto-dump.
 
 Nodes
 -----
