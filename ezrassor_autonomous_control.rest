@@ -8,9 +8,13 @@ autonomous_control
 ~~~~~~~~~~~~~~~~~~
 This node functions as the central control hub of the autonomous system and performs the majority of the publishing. In order to add autonomous functionality, new functions should be created in ``auto_functions.py``, ``utility_functions.py``, or ``nav_functions.py`` and then would be called inside ``autonomous_control.py``. ``ai_objects.py`` contains two classes which encapsulate the publishers and state variables relevant to the autonomous system. If new environmental variables or publishing is required this file is where those changes should be made.
 
-depth_estimator
+obstacle_detection
 ~~~~~~~~~~~~~~~
-This node performs the obstacle detection and laser scan functionality for the autonomous system. The node subscribes to the disparity image and performs a custom mock laser scan using the information available in this image. It publishes this laser scan data and a warning flag if an obstacle is detected.
+This node performs the obstacle detection functionality for the autonomous system. The node subscribes to the point cloud produced by the depth camera and publishes laser scans to show the distances to the nearest obstacles in each direction the robot can see. Obstacle detection is performed using three techniques and publishes a laser scan for the result of each. The Hike method compares the change in distance of consecutive points in a direction to a configurable threshold (``min_hole_diameter``). The Slope method compares the slope (change in height divided by change in distance) of consecutive points in a direction based on a configurable threshold (``max_obstacle_angle``). The Combined method uses the minimum distance to an obstacle in each direction of the results of the Hike and Slope methods.
+
+park_ranger
+~~~~~~~~~~~~~~~
+This node performs the absolute localization functionality for the autonomous system. The node subscribes to the point cloud produced by the depth camera and converts the point cloud to a top-down grid view that acts as a local Digital Elevation Model (DEM). This local DEM is compared to a global DEM (a pre-populated DEM of the entire world that the robot is in), and the location of the robot is iteratively narrowed-down using a particle filter. Once the particle filter has converged on an estimate, the estimate is published. 
 
 Inputs/Outputs
 --------------
