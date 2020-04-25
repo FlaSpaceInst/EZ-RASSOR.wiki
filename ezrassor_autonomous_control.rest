@@ -24,10 +24,10 @@ The following is a list of topic inputs and outputs, with each topic's type show
 
 .. parsed-literal::
   INPUTS
-  node <- /stereo_odometer/odometry [`nav_msgs/Odometry`_]
+  node <- /odometry/filtered [`nav_msgs/Odometry`_]
   node <- /imu [`sensor_msgs/Imu`_]
   node <- /joint_states [`sensor_msgs/JointState`_]
-  node <- /obstacle_detect [`std_msgs/Int8`_]
+  node <- /obstacle_detection/combined [`sensor_msgs/LaserScan`_]
   node <- /autonomous_toggles [`std_msgs/Int8`_]
 
   OUTPUTS
@@ -37,20 +37,37 @@ The following is a list of topic inputs and outputs, with each topic's type show
   node -> front drum instructions topic configured at launch [`std_msgs/Float32`_]
   node -> back drum instructions topic configured at launch [`std_msgs/Float32`_]
   node -> /secondary_override_toggle [`std_msgs/Bool`_]
+  node -> /arms_up [`std_msgs/Bool`_]
 
 Note that the current version of the software is set up to work with Gazebo reading from several topics that are published by the simulation. In order for the package to work on a physical robot, the subscriber callbacks which are assigned in ``ai_objects.py`` should be altered to match the specific hardware being used. Future development on this package will work to make this process automated by querying certain topic names in the launch file.
 
-depth_estimator
+obstacle_detection
 ~~~~~~~~~~~~~~~
 The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
 
 .. parsed-literal::
   INPUTS  
-  node <- /disparity [`stereo_msgs/DisparityImage`_]
+  node <- /depth/camera_info [`sensor_msgs/CameraInfo`_]
+  node <- /depth/points [`sensor_msgs/PointCloud`_]
   
   OUTPUTS
-  node -> /obstacle_detect [`std_msgs/Int8`_]
-  node -> /scan [`sensor_msgs/LaserScan`_]
+  node -> /obstacle_detection/hike [`sensor_msgs/LaserScan`_]
+  node -> /obstacle_detection/slope [`sensor_msgs/LaserScan`_]
+  node -> /obstacle_detection/combined [`sensor_msgs/LaserScan`_]
+
+park_ranger
+~~~~~~~~~~~~~~~~~~
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
+
+.. parsed-literal::
+  INPUTS
+  node <- /depth/camera_info [`sensor_msgs/CameraInfo`_]
+  node <- /depth/points [`sensor_msgs/PointCloud`_]
+  node <- /odometry/filtered [`nav_msgs/Odometry`_]
+  node <- /arms_up [`std_msgs/Bool`_]
+
+  OUTPUTS
+  node -> /park_ranger/odom [`nav_msgs/Odometry`_]
 
 Launch Files
 ------------
@@ -105,5 +122,6 @@ This launch file launches all of the necessary components of the autonomy suite.
 .. _`std_msgs/Float32`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Float32.html
 .. _`std_msgs/String`: http://docs.ros.org/melodic/api/std_msgs/html/msg/String.html
 .. _`std_msgs/Bool`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
-.. _`stereo_msgs/DisparityImage`: http://docs.ros.org/melodic/api/stereo_msgs/html/msg/DisparityImage.html
 .. _`sensor_msgs/LaserScan`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/LaserScan.html
+.. _`sensor_msgs/CameraInfo`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/CameraInfo.html
+.. _`sensor_msgs/PointCloud`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/PointCloud.html
