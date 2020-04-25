@@ -65,15 +65,34 @@ This launch file launches all of the necessary components of the autonomy suite.
 ``back_drum_instructions_topic``
   The topic that back drum instructions are published to.
 ``digsite_x_coord``
-  In autonomous mode, the x coordinate of the target digsite. Defaults to ``10``.
+  The x coordinate of the target digsite. Defaults to ``10``.
 ``digsite_y_coord``
-  In autonomous mode, the y coordinate of the target digsite. Defaults to ``10``.
-``enable_cameras``
-  Toggle whether the camera feed is displayed or not. If real odometry is not being used and obstacle avoidance is not required then the autonomous system does not require the camera feeds. In most circumstances, this should be set to true, but setting it to false can significantly reduce computational requirements.  Defaults to ``true``.
+  The y coordinate of the target digsite. Defaults to ``10``.
+``spawn_x_coord``
+  The x coordinate of the spawn point. Defaults to ``0``.
+``spawn_y_coord``
+  The y coordinate of the spawn point. Defaults to ``0``.
+``max_linear_velocity``
+  The maximum linear velocity of the robot. Defaults to ``0.125``.
+``max_angular_velocity``
+  The maximum angular velocity of the robot. Defaults to ``0.3``.
 ``enable_real_odometry``
   Enable real odometry over simulated odometry. This is useful for testing parts of the system not involving odometry directly or preventing errors in low-texture, simulated environments. Defaults to ``false``.
+``obstacle_threshold``
+  The maximum distance of an obstacle from the robot at which the robot will seek to manuever around the obstacle. Defaults to ``4.0``.
+``obstacle_buffer``:
+  The buffer to use when maneuvering around an obstacle to ensure that the robot does not clip obstacles. Defaults to ``1.5``.
+``move_increment``:
+  The distance the robot moves along a path before considering new paths. Defaults to ``3.0``.
+``max_obstacle_angle``:
+  The angle (in degrees) at which a slope starts being considered an obstacle. Defaults to ``45.0``.
+``min_hole_diameter``:
+  The minimum gap between points the robot can see in a direction for the robot to consider the gap a hole.
+``enable_park_ranger``
+  Enable Park Ranger (matching the surroundings of the robot to an overhead map) for absolute localization. Currently, Park Ranger is inaccurate, so enabling it will not actually affect the movement of the robot; instead, Park Ranger's estimate will be published to a topic. Defaults to ``false``.
+``world``
+  The world filename that the simulation loads. Defaults to ``default``.
 
-.. _`Zed Mini`: https://www.stereolabs.com/zed-mini/
 .. _`nav_msgs/Odometry`: http://docs.ros.org/melodic/api/nav_msgs/html/msg/Odometry.html
 .. _`sensor_msgs/Imu`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Imu.html
 .. _`sensor_msgs/JointState`: http://docs.ros.org/melodic/api/sensor_msgs/html/msg/JointState.html
