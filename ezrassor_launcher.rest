@@ -82,10 +82,6 @@ gps_denied_nav_demo.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 This launch file starts up a demonstration of GPS-denied navigation in a moon environment. Odometry is used for localization starting from a known location, and obstacle detection and path planning are used to navigate the robot around an above-ground obstacle and a crater to arrive at the target location.
 
-path_planning_demo.launch
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-This launch file starts up a demonstration of autonomous path planning in an obstacle course environment.
-
 obstacle_detection_demo.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 This launch file starts up a demonstration of obstacle detection in an environment that contains both a below-ground and above-ground obstacle. Use rviz to visualize the laser scans created for each type of obstacle.
