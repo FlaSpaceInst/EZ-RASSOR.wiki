@@ -1,0 +1,68 @@
+Summary
+-------
+The ``ezrassor_swarm_control`` package provides a high level swarm control and management system that is responsible for the tasking, deployment, and guidance of each individual EZ-RASSOR in a swarm. By leveraging scheduling and path planning algorithms, as well as the ROS actionlib API, this system enables rovers to cooperate efficiently and intelligently in mining regolith from the lunar surface.
+
+Nodes
+-----
+swarm_control
+~~~~~~~~~~~~~
+
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
+
+  INPUTS
+
+  OUTPUTS
+
+waypoint_client
+~~~~~~~~~~~~~~~
+
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
+
+  INPUTS
+
+  OUTPUTS
+
+Action Specifications
+-----
+waypoint.action
+~~~~~~~~~~~~~
+
+  GOAL
+
+  RESULT
+
+  FEEDBACK
+
+Messages
+-----
+Path.msg
+~~~~~~~~~~~~~
+
+Services
+-----
+get_rover_status
+~~~~~~~~~~~~~
+
+  INPUTS
+
+  OUTPUTS
+
+preempt_rover_path
+~~~~~~~~~~~~~~~
+
+  INPUTS
+
+  OUTPUTS
+
+Launch Files
+------------
+swarm_control.launch
+~~~~~~~~~~~~~~~~~~~~
+This launch file launches all of the necessary components of the swarm control and management system. All possible parameters are listed below:
+
+spawn_rovers.launch
+~~~~~~~~~~~~~~~~~~~
+
+
+.. _`std_msgs/Int8`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Int8.html
+.. _`std_msgs/Float32`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Float32.html
