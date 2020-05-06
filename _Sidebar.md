@@ -19,6 +19,7 @@ Simulation Packages
 
 Autonomy Packages  
 └ [[ezrassor_autonomous_control]]  
+└ [[ezrassor_swarm_control]]  
 
 Extra Packages  
 └ [[ezrassor_launcher]]  
