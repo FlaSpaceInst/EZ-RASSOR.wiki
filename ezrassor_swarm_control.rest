@@ -7,9 +7,11 @@ The ``ezrassor_swarm_control`` package provides a high level swarm control and m
    :alt: swarm control diagram
 
 The most simple way to simulate this swarm control functionality is to run the ``swarm_simulation.launch`` file. An example command is provided below. For more information, see the `ezrassor_launcher`_ section of this wiki.
-
-.. parsed-literal::
-  roslaunch ezrassor_launcher swarm_simulation.launch robot_count:=5 spawn_x_coords:="0 3 6 9 12" spawn_y_coords:="0 0 0 0 0"
+::
+  roslaunch ezrassor_launcher swarm_simulation.launch \
+      robot_count:=5 \
+      spawn_x_coords:="0 3 6 9 12" \
+      spawn_y_coords:="0 0 0 0 0"
 
 Nodes
 -----
