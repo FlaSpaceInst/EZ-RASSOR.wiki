@@ -61,7 +61,7 @@ As described above, we implement an action client-server architecture to create 
   preempted [`std_msgs/Int8`_]
 
   FEEDBACK
-  # Feedback message includes the rover's current pose and battery during autonomously navigation
+  # Feedback message includes the rover's current pose and battery during autonomous navigation
   pose [`geometry_msgs/Pose`_]
   battery [`std_msgs/Int8`_]
 
