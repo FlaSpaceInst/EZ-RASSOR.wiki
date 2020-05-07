@@ -1,26 +1,32 @@
 Summary
 -------
-The ``ezrassor_swarm_control`` package provides a high level swarm control and management system that is responsible for the tasking, deployment, and guidance of each individual EZ-RASSOR in a swarm. By leveraging scheduling and path planning algorithms, as well as the ROS actionlib API, this system enables rovers to cooperate efficiently and intelligently in mining regolith from the lunar surface.
+The ``ezrassor_swarm_control`` package provides a high level swarm control and management system that is responsible for the tasking, deployment, and guidance of each individual EZ-RASSOR in a swarm. By leveraging scheduling and path planning algorithms, as well as the ROS [`actionlib`_] API, this system enables rovers to cooperate efficiently and intelligently in mining regolith from the lunar surface.
 
 Nodes
 -----
 swarm_control
 ~~~~~~~~~~~~~
+This node functions as the central planning and control unit for the high level swarm control system. 
 
-The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
+The following is a list of topic outputs published by this node, with each topic's message type shown in brackets:
 
-  INPUTS
-
+.. parsed-literal::
   OUTPUTS
+  node -> /ezrassor<i for i in [1, n]>/waypoint_client [`ezrassor_swarm_control/msg/Path`_] where i  the rover number in range [1, N], with N being the number of rovers in the swarm
 
 waypoint_client
 ~~~~~~~~~~~~~~~
+This node implements a [`simple action client`_] for an EZ-RASSOR, serving as a communication layer between the swarm controller and the rover. Note that the swarm controller as a one to many relationship with the swarm, with each rover having it's own ``waypoint_client``. After planning, the swarm control node will send a rover's path to their respective waypoint client. The client is then responsible for sending each waypoint in the high-level path to its rover for autonomous navigation. The ``waypoint_client`` node also leverages callback functions to analyze the waypoint action client's feedback topic and re-plan a rover's path when necessary.
 
-The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets. Note that the waypoint goal, feedback, and result topics are defined in ``waypoint.action`` and the publisher and subscribers are created implicitly by the action clients and servers.
 
   INPUTS
+  node -> /ezrassor<i>/waypoint_client [`ezrassor_swarm_control/msg/Path`_] where i is the rover number in range [1, N], with N being the number of rovers in the swarm
+  node -> /ezrassor<i>/waypoint/feedback [`ezrassor_swarm_control/msg/waypointFeedback`_] 
+  node -> /ezrassor<i>/waypoint/result [`ezrassor_swarm_control/msg/waypointResult`_] 
 
   OUTPUTS
+  node -> /ezrassor<i>/waypoint/goal [`ezrassor_swarm_control/msg/waypointGoal`_] 
 
 Action Specifications
 -----
@@ -42,27 +48,58 @@ Services
 -----
 get_rover_status
 ~~~~~~~~~~~~~
+This service, implemented as a callable function in ``swarm_utils.py``, enables any node to request a rover to reply with its current battery level and pose. The function takes an integer in range [1, N], where N is the number of rovers in the swarm, and returns that rover's status in the form of the service's reply message. This reply message, comprised of a rover's battery level and position, is defined in ``GetRoverStatus.srv``. The fields in this reply message are also described below:
 
-  INPUTS
+.. parsed-literal::
+  pose [`geometry_msgs/Pose`_]
+  battery  [`std_msgs/Int8`_]
 
-  OUTPUTS
+A example of how to utilize this service is shown below:
+
+.. parsed-literal::
+  from swarm_utils import get_rover_status
+
+  # Send status request to rover number 1
+  rover_status = get_rover_status(1)
+  
+  # Parse reply message
+  battery, pose = rover_status.battery, rover_status.pose
 
 preempt_rover_path
 ~~~~~~~~~~~~~~~
+This service allows any node in the EZ-RASSOR platform to preemptively stop a rover from continuing along a path sent to its ``waypoint_client``. The service is also implemented as a callable function in ``swarm_utils.py`` that takes in the rover number that should be halted. Once called, the service will set the status of the rover's current waypoint action to preempted and prepare the waypoint client to receive a new path. Note that this function returns an empty response message. A usage example is provided below:
 
-  INPUTS
+.. parsed-literal::
+  from swarm_utils import preempt_rover_path
 
-  OUTPUTS
+  # Preempt rover number one's path
+  preempt_rover_path(1)
 
 Launch Files
 ------------
 swarm_control.launch
 ~~~~~~~~~~~~~~~~~~~~
-This launch file launches all of the necessary components of the swarm control and management system. All possible parameters are listed below:
+This launch file launches the central swarm control node. All of the parameters which can be supplied to this launch file are listed below. Note that in order for the swarm control node to function accurately, one most supply this launch file with the file name of the elevation map used by the chosen Gazebo world. 
 
+``robot_count``
+  The number of EZ-RASSORs in the swarm. Defaults to ``2``.
+``digsite_y_coord``
+  The y coordinate of the target digsite. Defaults to ``10``.
+``digsite_x_coord``
+  The x coordinate of the target digsite. Defaults to ``10``.
+``lander_coords``
+  The x and y coordinate of the charging station on the lunar surface. Defaults to ``5 5``.
+``world``
+  The world file name that the Gazebo simulation loads. Defaults to ``nasa_moon_dem``, which is a Gazebo world that simulates the true lunar surface.
+``elevation_map``
+  The file name of the elevation map which the chosen Gazebo world utilizes. Defaults to ``nasa_moon_dem.jpg``, which is a small section of `NASA's Lunar Surface Model`_
 spawn_rovers.launch
 ~~~~~~~~~~~~~~~~~~~
-
+This launch file will recursively spawn an individual rover into Gazebo and launch its waypoint action client, as well as the rovers onboard autonomous navigation nodes, for each rover in a swarm. All possible parameters are listed below:
 
 .. _`std_msgs/Int8`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Int8.html
-.. _`std_msgs/Float32`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Float32.html
+.. _`geometry_msgs/Pose`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Pose.html
+.. _`ezrassor_swarm_control/msg/Path`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/msg/Path.msg
+.. _`NASA's Lunar Surface Model`: https://moon.nasa.gov/resources/87/high-resolution-topographic-map-of-the-moon/
+.. _`simple action client`: https://github.com/ros/actionlib/blob/noetic-devel/actionlib/src/actionlib/simple_action_client.py
+.. _`actionlib`: http://wiki.ros.org/actionlib/
