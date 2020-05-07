@@ -1,49 +1,76 @@
 Summary
 -------
-The ``ezrassor_swarm_control`` package provides a high level swarm control and management system that is responsible for the tasking, deployment, and guidance of each individual EZ-RASSOR in a swarm. By leveraging scheduling and path planning algorithms, as well as the ROS `actionlib`_ API, this system enables rovers to cooperate efficiently and intelligently in mining regolith from the lunar surface.
+The ``ezrassor_swarm_control`` package provides a high level swarm control and management system that is responsible for the tasking, deployment, and guidance of each individual EZ-RASSOR in a swarm. By leveraging scheduling and path planning algorithms, as well as the ROS `actionlib`_ API, this system enables rovers to cooperate efficiently and intelligently in mining regolith from the lunar surface. Our swarm controller can be easily ran as just two ROS nodes which act as a higher level intelligence unit for a network of rovers. The diagram below visualizes the system's architecture:
+
+.. figure:: https://github.com/FlaSpaceInst/EZ-RASSOR/blob/swarm-control-docs/docs/2020/swarm-control/swarm_control_diagram.png
+   :align: center
+   :alt: swarm control diagram
+
+The most simple way to simulate this swarm control functionality is to run the ``swarm_simulation.launch`` file. An example command is provided below. For more information, see the `ezrassor_launcher`_ section of this wiki.
+
+.. parsed-literal::
+  roslaunch ezrassor_launcher swarm_simulation.launch robot_count:=5 spawn_x_coords:="0 3 6 9 12" spawn_y_coords:="0 0 0 0 0"
 
 Nodes
 -----
 swarm_control
 ~~~~~~~~~~~~~
-This node functions as the central planning and control unit for the high level swarm control system. 
+This node functions as the central planning and control unit for the high level swarm control system. It operates by continuously communicating with each rover via the ``get_rover_status`` service and analyzing metrics such as battery levels, rover positioning, and distances to dig sites or charging stations to make intelligent decisions. A scheduling algorithm ensures that empty or sparsely populated dig sites are prioritized for mining and that rover's are directed to charging stations when low on battery. In order to prevent rovers from navigating in treacherous terrain, this node also utilizes an `A* path planner`_ which runs on the simulated environment's elevation map. Leveraging  `NASA's Lunar Surface Model`_, we've also created a world called ``nasa_moon_dem`` to simulate the lunar environment. Once a path is generated, it is sent to a rover's ``waypoint_client``, which will direct the rover along its path.
 
 The following is a list of topic outputs published by this node, with each topic's message type shown in brackets:
 
 .. parsed-literal::
   OUTPUTS
-  node -> /ezrassor<i for i in [1, n]>/waypoint_client [`ezrassor_swarm_control/msg/Path`_] where i  the rover number in range [1, N], with N being the number of rovers in the swarm
+  node -> /ezrassor<i for i in [1, n]>/waypoint_client [`ezrassor_swarm_control/msg/Path`_] 
+              where i is each number in range [1, N], with N being the number of rovers in the swarm
 
 waypoint_client
 ~~~~~~~~~~~~~~~
-This node implements a `simple action client`_ for an EZ-RASSOR, serving as a communication layer between the swarm controller and the rover. Note that the swarm controller as a one to many relationship with the swarm, with each rover having it's own ``waypoint_client``. After planning, the swarm control node will send a rover's path to their respective waypoint client. The client is then responsible for sending each waypoint in the high-level path to its rover for autonomous navigation. The ``waypoint_client`` node also leverages callback functions to analyze the waypoint action client's feedback topic and re-plan a rover's path when necessary.
+This node implements a `simple action client`_ for an EZ-RASSOR, serving as a communication layer between the swarm controller and the rover. Note that the swarm controller forms a one to many relationship with the swarm, with each rover having it's own ``waypoint_client``. After planning, the swarm control node will send a rover's path to their respective waypoint client. The client is then responsible for sending each waypoint in the high-level path to its rover for autonomous navigation. The ``waypoint_client`` node also leverages callback functions to analyze the waypoint action client's feedback topic and re-plan paths when necessary. Utilizing this distributed Local Repair A* approach allows the system to to efficiency guide rovers and re-plan to prevent collisions or rover navigation error on the fly.
 
 The following is a list of topic inputs and outputs, with each topic's type shown in brackets. Note that the waypoint goal, feedback, and result topics are defined in ``waypoint.action`` and the publisher and subscribers are created implicitly by the action clients and servers.
 
 .. parsed-literal::
   INPUTS
-  node -> /ezrassor<i>/waypoint_client [`ezrassor_swarm_control/msg/Path`_] where i is the rover number in range [1, N], with N being the number of rovers in the swarm
+  node -> /ezrassor<i>/waypoint_client [`ezrassor_swarm_control/msg/Path`_]
   node -> /ezrassor<i>/waypoint/feedback [`ezrassor_swarm_control/msg/waypointFeedback`_] 
   node -> /ezrassor<i>/waypoint/result [`ezrassor_swarm_control/msg/waypointResult`_] 
+              where i is a rover number in range [1, N], with N being the number of rovers in the swarm
 
   OUTPUTS
   node -> /ezrassor<i>/waypoint/goal [`ezrassor_swarm_control/msg/waypointGoal`_] 
+              where i is a rover number in range [1, N], with N being the number of rovers in the swarm
 
 Action Specifications
 -----
 waypoint.action
 ~~~~~~~~~~~~~
+As described above, we implement an action client-server architecture to create a robust communication layer between the swarm controller and each EZ-RASSOR in a swarm. In order for the swarm controller, the client, to communicate with a server, or a rover, one must first define a set of messages and topics on they communicate. This defines the Goal, Feedback, and Result messages with which clients and servers communicate. This action specification is provided below:
 
+.. parsed-literal::
   GOAL
+  # Goal is a point in space
+  target [`geometry_msgs/Point`_]
 
   RESULT
+  # Result is the rover's final pose, battery, and whether the request was preempted after reaching a waypoint
+  pose [`geometry_msgs/Pose`_]
+  battery [`std_msgs/Int8`_]
+  preempted [`std_msgs/Int8`_]
 
   FEEDBACK
+  # Feedback message includes the rover's current pose and battery while autonomously navigating to a waypoint
+  pose [`geometry_msgs/Pose`_]
+  battery [`std_msgs/Int8`_]
 
 Messages
 -----
 Path.msg
 ~~~~~~~~~~~~~
+To enable the swarm controller to send the ``waypoint_client`` node entire paths created by the A* path planner, we create a custom ROS message. This Path message is simply an array comprised of 3D Point messages. The message definition is also provided here:
+
+.. parsed-literal::
+  path geometry_msgs/Point[]
 
 Services
 -----
@@ -117,9 +144,9 @@ This launch file will recursively spawn an individual rover into Gazebo and laun
 ``elevation_map``
   The file name of the elevation map which the chosen Gazebo world utilizes. Defaults to ``nasa_moon_dem.jpg``, which is a small section of `NASA's Lunar Surface Model`_
 
-
 .. _`std_msgs/Int8`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Int8.html
 .. _`geometry_msgs/Pose`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Pose.html
+.. _`geometry_msgs/Point`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Point.html
 .. _`ezrassor_swarm_control/msg/Path`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/msg/Path.msg
 .. _`NASA's Lunar Surface Model`: https://moon.nasa.gov/resources/87/high-resolution-topographic-map-of-the-moon/
 .. _`simple action client`: https://github.com/ros/actionlib/blob/noetic-devel/actionlib/src/actionlib/simple_action_client.py
@@ -127,3 +154,5 @@ This launch file will recursively spawn an individual rover into Gazebo and laun
 .. _`ezrassor_swarm_control/msg/waypointGoal`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/action/waypoint.action
 .. _`ezrassor_swarm_control/msg/waypointResult`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/action/waypoint.action
 .. _`ezrassor_swarm_control/msg/waypointFeedback`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/action/waypoint.action
+.. _`ezrassor_launcher`: https://github.com/FlaSpaceInst/EZ-RASSOR/wiki/ezrassor_launcher
+.. _`A* path planner`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/source/ezrassor_swarm_control/path_planner.py
