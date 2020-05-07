@@ -24,7 +24,7 @@ The following is a list of topic outputs published by this node, with each topic
 .. parsed-literal::
   OUTPUTS
   node -> /ezrassor<i for i in [1, n]>/waypoint_client [`ezrassor_swarm_control/msg/Path`_] 
-              where i is each number in range [1, N], with N being the number of rovers in the swarm
+              where i is each number in range [1, N], with N being the number of rovers
 
 waypoint_client
 ~~~~~~~~~~~~~~~
@@ -37,11 +37,11 @@ The following is a list of topic inputs and outputs, with each topic's type show
   node -> /ezrassor<i>/waypoint_client [`ezrassor_swarm_control/msg/Path`_]
   node -> /ezrassor<i>/waypoint/feedback [`ezrassor_swarm_control/msg/waypointFeedback`_] 
   node -> /ezrassor<i>/waypoint/result [`ezrassor_swarm_control/msg/waypointResult`_] 
-              where i is a rover number in range [1, N], with N being the number of rovers in the swarm
+              where i is a rover number in range [1, N], with N being the number of rovers
 
   OUTPUTS
   node -> /ezrassor<i>/waypoint/goal [`ezrassor_swarm_control/msg/waypointGoal`_] 
-              where i is a rover number in range [1, N], with N being the number of rovers in the swarm
+              where i is a rover number in range [1, N], with N being the number of rovers
 
 Action Specifications
 -----
@@ -55,13 +55,13 @@ As described above, we implement an action client-server architecture to create 
   target [`geometry_msgs/Point`_]
 
   RESULT
-  # Result is the rover's final pose, battery, and whether the request was preempted after reaching a waypoint
+  # Result is the rover's final pose, battery, and whether the request was preempted
   pose [`geometry_msgs/Pose`_]
   battery [`std_msgs/Int8`_]
   preempted [`std_msgs/Int8`_]
 
   FEEDBACK
-  # Feedback message includes the rover's current pose and battery while autonomously navigating to a waypoint
+  # Feedback message includes the rover's current pose and battery during autonomously navigation
   pose [`geometry_msgs/Pose`_]
   battery [`std_msgs/Int8`_]
 
