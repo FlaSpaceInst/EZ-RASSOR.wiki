@@ -1,6 +1,6 @@
 Summary
 -------
-The ``ezrassor_swarm_control`` package provides a high level swarm control and management system that is responsible for the tasking, deployment, and guidance of each individual EZ-RASSOR in a swarm. By leveraging scheduling and path planning algorithms, as well as the ROS [`actionlib`_] API, this system enables rovers to cooperate efficiently and intelligently in mining regolith from the lunar surface.
+The ``ezrassor_swarm_control`` package provides a high level swarm control and management system that is responsible for the tasking, deployment, and guidance of each individual EZ-RASSOR in a swarm. By leveraging scheduling and path planning algorithms, as well as the ROS `actionlib`_ API, this system enables rovers to cooperate efficiently and intelligently in mining regolith from the lunar surface.
 
 Nodes
 -----
@@ -16,10 +16,11 @@ The following is a list of topic outputs published by this node, with each topic
 
 waypoint_client
 ~~~~~~~~~~~~~~~
-This node implements a [`simple action client`_] for an EZ-RASSOR, serving as a communication layer between the swarm controller and the rover. Note that the swarm controller as a one to many relationship with the swarm, with each rover having it's own ``waypoint_client``. After planning, the swarm control node will send a rover's path to their respective waypoint client. The client is then responsible for sending each waypoint in the high-level path to its rover for autonomous navigation. The ``waypoint_client`` node also leverages callback functions to analyze the waypoint action client's feedback topic and re-plan a rover's path when necessary.
+This node implements a `simple action client`_ for an EZ-RASSOR, serving as a communication layer between the swarm controller and the rover. Note that the swarm controller as a one to many relationship with the swarm, with each rover having it's own ``waypoint_client``. After planning, the swarm control node will send a rover's path to their respective waypoint client. The client is then responsible for sending each waypoint in the high-level path to its rover for autonomous navigation. The ``waypoint_client`` node also leverages callback functions to analyze the waypoint action client's feedback topic and re-plan a rover's path when necessary.
 
 The following is a list of topic inputs and outputs, with each topic's type shown in brackets. Note that the waypoint goal, feedback, and result topics are defined in ``waypoint.action`` and the publisher and subscribers are created implicitly by the action clients and servers.
 
+.. parsed-literal::
   INPUTS
   node -> /ezrassor<i>/waypoint_client [`ezrassor_swarm_control/msg/Path`_] where i is the rover number in range [1, N], with N being the number of rovers in the swarm
   node -> /ezrassor<i>/waypoint/feedback [`ezrassor_swarm_control/msg/waypointFeedback`_] 
@@ -81,6 +82,7 @@ swarm_control.launch
 ~~~~~~~~~~~~~~~~~~~~
 This launch file launches the central swarm control node. All of the parameters which can be supplied to this launch file are listed below. Note that in order for the swarm control node to function accurately, one most supply this launch file with the file name of the elevation map used by the chosen Gazebo world. 
 
+.. parsed-literal::
 ``robot_count``
   The number of EZ-RASSORs in the swarm. Defaults to ``2``.
 ``digsite_y_coord``
@@ -93,9 +95,28 @@ This launch file launches the central swarm control node. All of the parameters 
   The world file name that the Gazebo simulation loads. Defaults to ``nasa_moon_dem``, which is a Gazebo world that simulates the true lunar surface.
 ``elevation_map``
   The file name of the elevation map which the chosen Gazebo world utilizes. Defaults to ``nasa_moon_dem.jpg``, which is a small section of `NASA's Lunar Surface Model`_
+
 spawn_rovers.launch
 ~~~~~~~~~~~~~~~~~~~
 This launch file will recursively spawn an individual rover into Gazebo and launch its waypoint action client, as well as the rovers onboard autonomous navigation nodes, for each rover in a swarm. All possible parameters are listed below:
+
+``robot_count``
+  The number of EZ-RASSORs in the swarm. Defaults to ``2``.
+``spawn_x_coords``
+  The x spawn coordinate of each rover in the swarm. Defaults to ``3 6``.
+``spawn_y_coords``
+  The y spawn coordinate of each rover in the swarm.. Defaults to ``0 0``.
+``spawn_z_coords``
+  The z spawn coordinate of each rover in the swarm.. Defaults to ``default``.
+``enable_real_odometry``
+  The z spawn coordinate of each rover in the swarm.. Defaults to ``default``.
+``swarm_control``
+  Whether to enable the nodes on each individual rover neccessary to be controlled by the swarm controller. Defaults to ``default``.
+``world``
+  The world file name that the Gazebo simulation loads. Defaults to ``nasa_moon_dem``, which is a Gazebo world that simulates the true lunar surface.
+``elevation_map``
+  The file name of the elevation map which the chosen Gazebo world utilizes. Defaults to ``nasa_moon_dem.jpg``, which is a small section of `NASA's Lunar Surface Model`_
+
 
 .. _`std_msgs/Int8`: http://docs.ros.org/melodic/api/std_msgs/html/msg/Int8.html
 .. _`geometry_msgs/Pose`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Pose.html
@@ -103,3 +124,6 @@ This launch file will recursively spawn an individual rover into Gazebo and laun
 .. _`NASA's Lunar Surface Model`: https://moon.nasa.gov/resources/87/high-resolution-topographic-map-of-the-moon/
 .. _`simple action client`: https://github.com/ros/actionlib/blob/noetic-devel/actionlib/src/actionlib/simple_action_client.py
 .. _`actionlib`: http://wiki.ros.org/actionlib/
+.. _`ezrassor_swarm_control/msg/waypointGoal`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/action/waypoint.action
+.. _`ezrassor_swarm_control/msg/waypointResult`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/action/waypoint.action
+.. _`ezrassor_swarm_control/msg/waypointFeedback`: https://github.com/FlaSpaceInst/EZ-RASSOR/tree/master/packages/autonomy/ezrassor_swarm_control/action/waypoint.action
