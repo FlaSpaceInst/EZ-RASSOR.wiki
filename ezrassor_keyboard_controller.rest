@@ -4,7 +4,29 @@ The ``ezrassor_keyboard_controller`` translates keyboard events (key presses and
 
 Inputs/Outputs
 --------------
+The keyboard mapping is as follows:
+::
+  A -> move left
+  W -> move forward
+  S -> move backward
+  D -> move right
 
+  U -> raise front arm
+  J -> lower front arm
+  I -> raise back arm
+  K -> lower back arm
+
+  Y -> rotate front drum forward
+  H -> rotate front drum backward
+  O -> rotate back drum forward
+  L -> rotate back drum backward
+
+  1 -> execute X autonomous routine
+  2 -> execute X autonomous routine
+  3 -> execute X autonomous routine
+  4 -> execute X autonomous routine
+  5 -> execute X autonomous routine
+  0 -> cancel any autonomous routine
 
 The following is a list of topic inputs and outputs, with each topic's type shown in brackets:
 
