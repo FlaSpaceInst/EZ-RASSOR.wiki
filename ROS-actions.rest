@@ -14,13 +14,13 @@ This Action Server takes in movement, dig, and dump commands for operating a sin
 
 Server
 ~~~~~~
-This server will process any incoming goal and send feedback at each iteration of execution.
-Publishers:
-- wheel_instructions
-- front_drum_instructions
-
-Subscribers:
-- gazebo_link_states
+This server will process any incoming goal and send feedback at each iteration of execution.  
+Publishers:  
+- wheel_instructions  
+- front_drum_instructions  
+  
+Subscribers:  
+- gazebo_link_states  
 
 Client
 ~~~~~~
