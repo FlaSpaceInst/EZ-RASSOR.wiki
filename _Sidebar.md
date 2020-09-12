@@ -10,7 +10,8 @@ Non-ROS Software
 Communication Packages  
 ├ [[ezrassor_controller_server]]  
 ├ [[ezrassor_joy_translator]]  
-└ [[ezrassor_topic_switch]]  
+├ [[ezrassor_topic_switch]]  
+└ [[ezrassor_keyboard_controller]]  
 
 Simulation Packages   
 ├ [[ezrassor_sim_control]]  
