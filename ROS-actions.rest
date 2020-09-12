@@ -1,0 +1,86 @@
+Summary
+=======
+`ROS actions`_ give operators the ability to send asynchronous actions to the robot with feedback returned at each iteration. For movement, it has a significant benefits over teleop in that the actions can be defined once and then executed ad infinitum for repeatable results.
+
+Since ROS actions are asynchronous, cancel requests can be sent which is beneficial when executing autonomous commands that will soon result in a dangerous operation for the robot.
+
+Action Servers
+=============
+The following are all of the action servers currently provided by the EZ-RASSOR software along with their usage information.
+
+ezrassor_teleop_actions
+-----------------------
+This Action Server takes in movement, dig, and dump commands for operating a single EZ-RASSOR within the Gazebo simulation.
+
+Server
+~~~~~~
+This server will process any incoming goal and send feedback at each iteration of execution.
+Publishers:
+- wheel_instructions
+- front_drum_instructions
+
+Subscribers:
+- gazebo_link_states
+
+Client
+~~~~~~
+This client will validate incoming actions (from a file or the interpreter), map them to a valid goal object, and send each goal to the action server in the order they were specified.
+
+Usage
+~~~~~
+The ezrassor_teleop_actions server node gets spun up automatically when passing 'actions' as a control method parameter to the configurable_simulation.launch file:
+::
+  roslaunch ezrassor_launcher configurable_simulation.launch control_methods:=actions
+
+Example 1: Actions from the interpreter
+::
+  python2
+  from teleop_action_client import TeleopActionClient
+  client = TeleopActionClient()
+  actions = ["forward 5", "backward 5"]
+  client.validate(actions)
+  client.send_movement_goal(actions)
+
+Example 2: Actions file
+::
+  rosrun ezrassor_teleop_actions teleop_action_client /path/to/my-actions-file.txt
+
+(where the actions file looks like)
+::
+  # Comments start with the pound sign
+  FORWARD 5
+  BACKWARD 5
+  DIG 2
+
+Message Types
+~~~~~~~~~~~~~
+# Goal (action + time)
+string operation -> ['forward', 'backward', 'left', 'right', 'dig', 'dump']
+float64 duration -> time in seconds
+
+# Result (Position)
+float64 x        -> taken from gazebo_link_states
+float64 y        -> taken from gazebo_link_states
+
+# Feedback (Position)
+string heading
+float64 x        -> taken from gazebo_link_states
+float64 y        -> taken from gazebo_link_states
+
+ezrassor_swarm_control
+----------------------
+
+Server
+~~~~~~
+
+Client
+~~~~~~
+
+Usage
+~~~~~
+
+Message Types
+~~~~~~~~~~~~~
+
+
+.. _`ROS actions`: http://wiki.ros.org/actionlib
