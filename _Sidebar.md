@@ -3,10 +3,10 @@
 [[Technologies]]  
 [[Blender Modeling Tips]]  
 [[ROS actions]]  
+[[Privacy Policy]]  
 
 Non-ROS Software  
 └ [[EZ-RASSOR Controller]]  
-└ [[Privacy Policy]]  
 
 Communication Packages  
 ├ [[ezrassor_controller_server]]  
@@ -21,7 +21,7 @@ Simulation Packages
 └ [[ezrassor_sim_gazebo]]  
 
 Autonomy Packages  
-└ [[ezrassor_autonomous_control]]  
+├ [[ezrassor_autonomous_control]]  
 └ [[ezrassor_swarm_control]]  
 
 Extra Packages  
