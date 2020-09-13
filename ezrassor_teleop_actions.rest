@@ -19,7 +19,7 @@ Messages
 --------
 Teleop
 ~~~~~~
-
+This message holds the goal information for the EZRASSOR.
 ::
   # Goal
   string operation ([forward, backward, left, right, dig, dump])
