@@ -1,29 +1,28 @@
 Summary
-=======
-The ``ezrassor_teleop_actions`` package allows for pre-defined movement commands to be sent to a single EZ-RASSOR within the Gazebo simulation.
-This functionality is especially useful to simulation operator commands over an unstable or delayed connection, such as trying to send teleop commands from Earth to Mars.
-Without autonomy, the operator will need to carefully craft an appropriate list of operations for the robot to complete.
+-------
+The ``ezrassor_teleop_actions`` package allows users to send pre-defined commands to the EZRASSOR. This functionality is useful to simulate real-life teleoperation over an unstable or delayed connection, such as teleoperation between Earth to Mars. The ``teleop_action_server`` node processes incoming goals (commands) and sends feedback at each iteration of execution until the goal is achieved or the action is interrupted.  
 
-Action Server
+Inputs/Outputs
+--------------
+The following is a list of topic inputs and outputs, with each topic's type shown in brackets:  
+
+.. parsed-literal::
+  INPUTS
+  node <- /gazebo/link_states [``_]
+  node <- /teleop_action_server [``_]  
+
+  OUTPUTS
+  node -> /wheel_instructions [``_]
+  node -> /front_drum_instructions [``_]
+
+Scripts
+-------
+teleop_action_client
 ~~~~~~
-Defined in ``ezrassor_teleop_actions/source/ezrassor_teleop_actions/teleop_action_server.py``
-This server will process any incoming goal and send feedback at each iteration of execution.  
-
-Publishers:  
-
-- wheel_instructions  
-- front_drum_instructions  
-  
-Subscribers:  
-- gazebo_link_states  
-
-Action Client
-~~~~~~
-Defined in ``ezrassor_teleop_actions/scripts/teleop_action_client.py``
-This client will validate incoming actions (from a file or the interpreter), map them to a valid goal object, and send each goal to the action server in the order they were specified.
+This client validates incoming actions (from a file or the interpreter), maps them to a valid goal object, then sends each goal to the action server in the correct order.
 
 Usage
-~~~~~
+-----
 The ezrassor_teleop_actions server node gets spun up automatically when passing 'actions' as a control method parameter to the configurable_simulation.launch file:
 ::
   roslaunch ezrassor_launcher configurable_simulation.launch control_methods:=actions
