@@ -2,7 +2,7 @@ Summary
 -------
 The ``ezrassor_swarm_control`` package provides a high level swarm control and management system that is responsible for the tasking, deployment, and guidance of each individual EZ-RASSOR in a swarm. By leveraging scheduling and path planning algorithms, as well as the ROS `actionlib`_ API, this system enables rovers to cooperate efficiently and intelligently in mining regolith from the lunar surface. Our swarm controller can be easily ran as just two ROS nodes which act as a higher level intelligence unit for a network of rovers. The diagram below visualizes the system's architecture:
 
-.. figure:: https://github.com/FlaSpaceInst/EZ-RASSOR/blob/swarm-control-docs/docs/2020/swarm-control/swarm_control_diagram.png
+.. figure:: https://github.com/FlaSpaceInst/EZ-RASSOR/blob/mainline/docs/2020/swarm-control/swarm_control_diagram.png
    :align: center
    :alt: swarm control diagram
 
