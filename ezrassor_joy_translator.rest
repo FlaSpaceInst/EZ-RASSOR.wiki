@@ -22,7 +22,7 @@ Scripts
 -------
 initialize_joy
 ~~~~~~~~~~~~~~
-This script will change the EZ-RASSOR's default joystick to your active joystick. To run this script, call it with rosrun like this:
+This script will change the EZ-RASSOR's default joystick to your active joystick. To run this script, call it with ``rosrun`` like this:
 ::
   rosrun ezrassor_joy_translator initialize_joy
 
