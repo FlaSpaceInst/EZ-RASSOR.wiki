@@ -2,7 +2,7 @@
 [[Architecture]]  
 [[Technologies]]  
 [[Blender Modeling Tips]]  
-[[ROS actions]]  
+[[ROS Actions]]  
 [[Privacy Policy]]  
 
 Non-ROS Software  
