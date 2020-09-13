@@ -21,26 +21,33 @@ teleop_action_client
 ~~~~~~
 This client validates incoming actions (from a file or the interpreter), maps them to a valid goal object, then sends each goal to the action server in the correct order.
 
-Usage
+Launch Files
+------------
+teleop_actions_server.launch
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This launch file spins up an action server for a single robot.
+
+Examples
 -----
-The ezrassor_teleop_actions server node gets spun up automatically when passing 'actions' as a control method parameter to the configurable_simulation.launch file:
+Launch the simulation with the actions server:
 ::
   roslaunch ezrassor_launcher configurable_simulation.launch control_methods:=actions
 
-Example 1: Actions from the interpreter
+Send actions from a Python interpreter
 ::
   python2
+
   from teleop_action_client import TeleopActionClient
   client = TeleopActionClient()
   actions = ["forward 5", "backward 5"]
   client.validate(actions)
   client.send_movement_goal(actions)
 
-Example 2: Actions file
+Send actions from file
 ::
-  rosrun ezrassor_teleop_actions teleop_action_client /path/to/my-actions-file.txt
+  rosrun ezrassor_teleop_actions teleop_action_client /path/to/my-actions-file
 
-(where the actions file looks like)
+Example actions file:
 ::
   # Comments start with the pound sign
   FORWARD 5
@@ -54,10 +61,10 @@ string operation -> ['forward', 'backward', 'left', 'right', 'dig', 'dump']
 float64 duration -> time in seconds
 
 # Result (Position)
-float64 x        -> taken from gazebo_link_states
-float64 y        -> taken from gazebo_link_states
+float64 x -> taken from gazebo_link_states
+float64 y -> taken from gazebo_link_states
 
 # Feedback (Position)
 string heading
-float64 x        -> taken from gazebo_link_states
-float64 y        -> taken from gazebo_link_states
+float64 x -> taken from gazebo_link_states
+float64 y -> taken from gazebo_link_states
