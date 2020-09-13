@@ -22,6 +22,6 @@ while not having to worry about generating a path beforehand.
 For usage and node information, see `ezrassor_swarm_control`_.
 
 
-.. _`ROS actions`: http://wiki.ros.org/actionlib
-.. _`ezrassor_teleop_actions`: [[ezrassor_teleop_actions]]
-.. _`ezrassor_swarm_control`: [[ezrassor_swarm_control]]
+.. _`ROS actions`: https://wiki.ros.org/actionlib
+.. _`ezrassor_teleop_actions`: https://github.com/FlaSpaceInst/EZ-RASSOR/wiki/ezrassor_teleop_actions
+.. _`ezrassor_swarm_control`: https://github.com/FlaSpaceInst/EZ-RASSOR/wiki/ezrassor_swarm_control

@@ -12,7 +12,7 @@ Communication Packages
 ├ [[ezrassor_controller_server]]  
 ├ [[ezrassor_joy_translator]]  
 ├ [[ezrassor_topic_switch]]  
-├ [[ezrassor_teleop_actions]]
+├ [[ezrassor_teleop_actions]]  
 └ [[ezrassor_keyboard_controller]]  
 
 Simulation Packages   
