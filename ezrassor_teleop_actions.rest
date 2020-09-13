@@ -19,6 +19,7 @@ Messages
 --------
 Teleop
 ~~~~~~
+
 ::
   # Goal
   string operation ([forward, backward, left, right, dig, dump])
@@ -37,7 +38,7 @@ Scripts
 -------
 teleop_action_client
 ~~~~~~~~~~~~~~~~~~~~
-This client validates incoming actions (from a file or the interpreter), maps them to a valid goal object, then sends each goal to the action server in the correct order.
+This script validates incoming goals from a file, maps them to a valid goal object, then sends each goal to the action server in the correct order.
 
 Launch Files
 ------------
