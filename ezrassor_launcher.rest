@@ -13,7 +13,7 @@ configurable_communication.launch
 This launch file initializes the EZ-RASSOR communication system, including all necessary nodes for autonomous control, mobile app control, and/or gamepad control. The ``control_methods`` argument determines which of these subcomponents is initialized. All possible arguments are listed below:
 
 ``control_methods``
-  A space-separated list of control methods. Three control types are supported: ``app``, ``gamepad``, and ``autonomy``.
+  A space-separated list of control methods. Five control types are supported: ``app``, ``gamepad``, ``keyboard``, ``actions``, and ``autonomy``.
 ``port``
   The port that the controller server listens on. Defaults to ``default``.
 ``joystick``
@@ -38,7 +38,7 @@ configurable_simulation.launch
 This launch file initializes the EZ-RASSOR simulation. It loads the world, spawns an arbitrary number of EZ-RASSOR models, and configures the communication system for each model. This is the most important launch file with regards to launching the simulation, and it serves as the foundation for any and all simulation configurations. All possible arguments are listed below:
 
 ``control_methods``
-  A space-separated list of control methods. Three control types are supported: ``app``, ``gamepad``, and ``autonomy``. These control methods apply to every model that is spawned.
+  A space-separated list of control methods. Five control types are supported: ``app``, ``gamepad``, ``keyboard``, ``actions``, and ``autonomy``. These control methods apply to every model that is spawned.
 ``robot_count``
   The number of models you wish to spawn. Defaults to ``1``.
 ``ports``
