@@ -12,8 +12,11 @@ The following is a list of topic inputs and outputs, with each topic's type show
   node <- /teleop_action_server [`ezrassor_teleop_msgs/Teleop`_]  
 
   OUTPUTS
-  node -> /wheel_instructions [`geometry_msgs/Twist`_]
-  node -> /front_drum_instructions [`std_msgs/Float32`_]
+  node -> wheel instructions topic configured at launch [`geometry_msgs/Twist`_]
+  node -> front arm instructions topic configured at launch [`std_msgs/Float32`_]
+  node -> back arm instructions topic configured at launch [`std_msgs/Float32`_]
+  node -> front drum instructions topic configured at launch [`std_msgs/Float32`_]
+  node -> back drum instructions topic configured at launch [`std_msgs/Float32`_]
 
 Messages
 --------
@@ -21,15 +24,27 @@ Teleop
 ~~~~~~
 This message holds the goal information for the EZRASSOR.
 ::
-  # Goal
-  string operation ([forward, backward, left, right, dig, dump])
+  # TeleopGoal
+  string MOVE_FORWARD_OPERATION=move-forward
+  string MOVE_BACKWARD_OPERATION=move-backward
+  string ROTATE_LEFT_OPERATION=rotate-left
+  string ROTATE_RIGHT_OPERATION=rotate-right
+  string RAISE_FRONT_ARM_OPERATION=raise-front-arm
+  string LOWER_FRONT_ARM_OPERATION=lower-front-arm
+  string RAISE_BACK_ARM_OPERATION=raise-back-arm
+  string LOWER_BACK_ARM_OPERATION=lower-back-arm
+  string DUMP_FRONT_DRUM_OPERATION=dump-front-drum
+  string DIG_FRONT_DRUM_OPERATION=dig-front-drum
+  string DUMP_BACK_DRUM_OPERATION=dump-back-drum
+  string DIG_BACK_DRUM_OPERATION=dig-back-drum
+  string operation (any of the above constants)
   float64 duration (time in seconds)
 
-  # Result
+  # TeleopResult
   float64 x (from link states)
   float64 y (from link states)
 
-  # Feedback
+  # TeleopFeedback
   string heading
   float64 x (from link states)
   float64 y (from link states)
@@ -56,11 +71,11 @@ Then send actions from the Python interpreter:
 ::
   python2
 
-  from teleop_action_client import TeleopActionClient
-  client = TeleopActionClient()
-  actions = ["forward 5", "backward 5"]
-  client.validate(actions)
-  client.send_movement_goal(actions)
+  > from teleop_action_client import TeleopActionClient
+  > client = TeleopActionClient()
+  > actions = ["move-forward 5.0", "move-backward 5.5"]
+  > client.validate(actions)
+  > client.send_movement_goal(actions)
 
 Or send actions from file:
 ::
@@ -69,9 +84,9 @@ Or send actions from file:
 Example actions file:
 ::
   # Comments start with the pound sign
-  FORWARD 5
-  BACKWARD 5
-  DIG 2
+  move-forward 5.1
+  move-backward 4.4
+  dig-front-drum 2.0
 
 .. _`gazebo/LinkStates`: http://docs.ros.org/groovy/api/gazebo/html/msg/LinkStates.html
 .. _`ezrassor_teleop_msgs/Teleop`: https://github.com/FlaSpaceInst/EZ-RASSOR/blob/mainline/packages/messages/ezrassor_teleop_msgs/action/Teleop.action
