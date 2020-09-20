@@ -51,13 +51,13 @@ This message holds the goal information for the EZRASSOR.
 
 Scripts
 -------
-teleop_action_client
-~~~~~~~~~~~~~~~~~~~~
+process_actions
+~~~~~~~~~~~~~~~
 This script validates incoming goals from a file, maps them to a valid goal object, then sends each goal to the action server in the correct order.
 
 Launch Files
 ------------
-teleop_actions_server.launch
+teleop_action_server.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 This launch file spins up an action server for a single robot. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below: 
 
@@ -74,15 +74,20 @@ This launch file spins up an action server for a single robot. This node is conf
 
 Examples
 -----
-Launch the simulation with the actions server:
+Launch the actions server like so:
 ::
-  roslaunch ezrassor_launcher configurable_simulation.launch control_methods:=actions
+  roslaunch ezrassor_teleop_actions teleop_action_server.launch \
+    wheel_instructions_topic:=wheel_instructions \
+    front_arm_instructions_topic:=front_arm_instructions \
+    back_arm_instructions_topic:=back_arm_instructions \
+    front_drum_instructions_topic:=front_drum_instructions \
+    back_drum_instructions_topic:=back_drum_instructions
 
 Then send actions from the Python interpreter:
 ::
   python2
 
-  > from teleop_action_client import TeleopActionClient
+  > from ezrassor_teleop_actions import TeleopActionClient
   > client = TeleopActionClient()
   > actions = ["move-forward 5.0", "move-backward 5.5"]
   > client.validate(actions)
@@ -90,7 +95,7 @@ Then send actions from the Python interpreter:
 
 Or send actions from file:
 ::
-  rosrun ezrassor_teleop_actions teleop_action_client /path/to/my-actions-file
+  rosrun ezrassor_teleop_actions process_actions /path/to/my-actions-file
 
 Example actions file:
 ::
