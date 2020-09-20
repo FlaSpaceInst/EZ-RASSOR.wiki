@@ -59,7 +59,18 @@ Launch Files
 ------------
 teleop_actions_server.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-This launch file spins up an action server for a single robot.
+This launch file spins up an action server for a single robot. This node is configured via arguments at launch which are passed to the node as namespaced ROS parameters. All possible arguments are listed below: 
+
+``wheel_instructions_topic``
+  The topic that wheel instructions are published to.
+``front_arm_instructions_topic``
+  The topic that front arm instructions are published to.
+``back_arm_instructions_topic``
+  The topic that back arm instructions are published to.
+``front_drum_instructions_topic``
+  The topic that front drum instructions are published to.
+``back_drum_instructions_topic``
+  The topic that back drum instructions are published to.
 
 Examples
 -----
