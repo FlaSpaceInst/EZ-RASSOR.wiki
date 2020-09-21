@@ -104,6 +104,10 @@ Example actions file:
   move-backward 4.4
   dig-front-drum 2.0
 
+Note that you may have to change the namespace of your terminal if you're trying to send commands to an action server that is under a namespace. You can do this by setting the ``ROS_NAMESPACE`` variable before you execute your client command like so:
+::
+  export ROS_NAMESPACE=<insert namespace>
+
 .. _`gazebo/LinkStates`: http://docs.ros.org/groovy/api/gazebo/html/msg/LinkStates.html
 .. _`ezrassor_teleop_msgs/Teleop`: https://github.com/FlaSpaceInst/EZ-RASSOR/blob/mainline/packages/messages/ezrassor_teleop_msgs/action/Teleop.action
 .. _`geometry_msgs/Twist`: http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Twist.html
