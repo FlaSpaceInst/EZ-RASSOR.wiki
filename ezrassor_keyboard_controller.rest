@@ -6,10 +6,10 @@ Inputs/Outputs
 --------------
 The keyboard mapping is as follows:
 ::
-  A -> move left
-  W -> move forward
-  S -> move backward
-  D -> move right
+  ← -> move left
+  ↑ -> move forward
+  ↓ -> move backward
+  → -> move right
 
   U -> raise front arm
   J -> lower front arm
