@@ -90,6 +90,13 @@ park_ranger_demo.launch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 This launch file starts up a demonstration of the Park Ranger component in a moon environment.
 
+tutorial.launch
+~~~~~~~~~~~~~~~
+Contains simple, configured tutorials. Will eventually be the home for many of the other tutorials listed above. All possible arguments are listed below:
+
+``tutorial``
+  The tutorial to execute. Read the launch file to see a list of possible tutorials.
+
 Examples
 --------
 Launch the simulation with a single EZ-RASSOR, controllable via a gamepad:
