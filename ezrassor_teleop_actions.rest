@@ -37,6 +37,7 @@ This message holds the goal information for the EZRASSOR.
   string DIG_FRONT_DRUM_OPERATION=dig-front-drum
   string DUMP_BACK_DRUM_OPERATION=dump-back-drum
   string DIG_BACK_DRUM_OPERATION=dig-back-drum
+  string STOP_OPERATION=stop
   string operation (any of the above constants)
   float64 duration (time in seconds)
 
